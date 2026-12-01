@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ExternalLink, Github, BookOpen } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types/portfolio";
 
 interface ProjectCardProps {
@@ -10,97 +10,95 @@ interface ProjectCardProps {
 export function ProjectCard({ project, featuredLayout = false }: ProjectCardProps) {
   return (
     <article
-      className={`rounded-2xl border border-white/[0.08] bg-[#16202e]/80 transition-all duration-300 flex flex-col justify-between ${
-        featuredLayout ? "lg:grid lg:grid-cols-12 gap-8 items-center p-6 md:p-8" : "p-6"
+      className={`rounded-2xl border border-paper/[0.08] bg-ink-soft transition-colors duration-150 hover:border-paper/[0.16] flex flex-col justify-between ${
+        featuredLayout ? "lg:grid lg:grid-cols-12 gap-8 items-center p-6 sm:p-8" : "p-6"
       }`}
     >
-      {/* Thumbnail Container */}
-      <div
-        className={`relative overflow-hidden rounded-xl border border-white/[0.06] bg-[#0d1520] aspect-[16/10] ${
-          featuredLayout ? "lg:col-span-7" : "w-full mb-6"
+      {/* Thumbnail Container — Clean unobstructed screenshot */}
+      <Link
+        to="/projects/$slug"
+        params={{ slug: project.slug }}
+        className={`block overflow-hidden rounded-xl border border-paper/[0.08] bg-ink aspect-[16/10] ${
+          featuredLayout ? "lg:col-span-7" : "w-full mb-5"
         }`}
       >
         <img
           src={project.thumbnail}
           alt={`Pratinjau antarmuka ${project.title}`}
           loading="lazy"
-          className="size-full object-cover"
+          decoding="async"
+          width={1024}
+          height={768}
+          className="size-full object-cover transition-opacity duration-150 hover:opacity-90"
         />
-
-        {/* Category & Year Badges */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-          <span className="font-mono text-xs px-2.5 py-1 rounded bg-[#0d1520]/90 text-ember font-medium border border-white/10">
-            {project.category}
-          </span>
-          <span className="font-mono text-xs px-2.5 py-1 rounded bg-[#0d1520]/90 text-paper/70 border border-white/10">
-            {project.year}
-          </span>
-        </div>
-
-        {/* Highlight Metric */}
-        {project.metrics[0] && (
-          <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs px-3 py-1 rounded bg-[#0d1520]/95 text-paper border border-white/10">
-              <span className="size-1.5 rounded-full bg-turf" />
-              <span>{project.metrics[0]}</span>
-            </span>
-          </div>
-        )}
-      </div>
+      </Link>
 
       {/* Info & Content */}
       <div className={`flex flex-col justify-between ${featuredLayout ? "lg:col-span-5" : "flex-1"}`}>
         <div>
-          <div className="text-xs text-muted-ink mb-1">
-            {project.client}
+          <div className="flex items-center justify-between gap-2 font-mono text-xs text-muted-ink mb-2 tabular-nums">
+            <span>{project.category} · {project.client}</span>
+            <span>{project.year}</span>
           </div>
 
-          <h3 className="font-display font-bold text-xl md:text-2xl text-paper">
-            <Link to="/projects/$slug" params={{ slug: project.slug }} className="hover:text-ember transition-colors">
+          <h3 className="font-display font-medium text-xl text-paper leading-snug">
+            <Link
+              to="/projects/$slug"
+              params={{ slug: project.slug }}
+              className="hover:text-ember transition-colors duration-150"
+            >
               {project.title}
             </Link>
           </h3>
 
-          <p className="text-sm text-ember font-medium mt-1">
-            {project.tagline}
-          </p>
-
-          <p className="text-sm text-muted-ink leading-relaxed mt-3">
+          <p className="text-sm text-paper-muted mt-2 leading-relaxed line-clamp-3">
             {project.summary}
           </p>
 
+          {project.metrics[0] && (
+            <div className="mt-4 pl-3 border-l-2 border-turf text-xs font-mono text-paper/90">
+              {project.metrics[0]}
+            </div>
+          )}
+
           {/* Tech Stack */}
           <div className="flex flex-wrap gap-1.5 mt-4">
-            {project.stack.map((tech) => (
+            {project.stack.slice(0, 5).map((tech) => (
               <span
                 key={tech}
-                className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#1f2c3f] text-paper/80 border border-white/5"
+                className="font-mono text-xs px-2 py-0.5 rounded-md bg-ink-raised text-paper-muted border border-paper/[0.06]"
               >
                 {tech}
               </span>
             ))}
+            {project.stack.length > 5 && (
+              <span className="font-mono text-xs px-2 py-0.5 text-muted-ink tabular-nums">
+                +{project.stack.length - 5}
+              </span>
+            )}
           </div>
         </div>
 
         {/* Action Links */}
-        <div className="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between gap-3">
+        <div className="pt-5 mt-5 border-t border-paper/[0.08] flex items-center justify-between gap-4">
           <Link
             to="/projects/$slug"
             params={{ slug: project.slug }}
-            className="text-xs font-semibold text-paper hover:text-ember transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-medium text-paper hover:text-ember transition-colors duration-150"
           >
-            Pelajari Studi Kasus
+            <span>Pelajari studi kasus</span>
+            <ArrowUpRight className="size-3.5 text-muted-ink" strokeWidth={1.5} />
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             {project.repoUrl && (
               <a
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-muted-ink hover:text-paper transition-colors"
+                className="text-xs font-mono text-muted-ink hover:text-paper transition-colors duration-150"
               >
-                Source Code
+                Repositori
               </a>
             )}
 
@@ -109,9 +107,9 @@ export function ProjectCard({ project, featuredLayout = false }: ProjectCardProp
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-ember hover:underline"
+                className="text-xs font-medium text-ember hover:underline"
               >
-                Live Demo
+                Live demo
               </a>
             )}
           </div>
@@ -120,4 +118,3 @@ export function ProjectCard({ project, featuredLayout = false }: ProjectCardProp
     </article>
   );
 }
-

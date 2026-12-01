@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Download, MapPin, ArrowUpRight } from "lucide-react";
+import { Download, MapPin, ArrowUpRight, Rocket, Layers, Wrench, Smartphone } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TacticalFormation } from "@/components/football/TacticalFormation";
 import {
   PERSONAL_INFO,
   WORK_PRINCIPLES,
@@ -31,29 +30,50 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+function FactIcon({ name }: { name: string }) {
+  switch (name) {
+    case "rocket":
+      return <Rocket className="size-4 text-muted-ink" strokeWidth={1.5} />;
+    case "layers":
+      return <Layers className="size-4 text-muted-ink" strokeWidth={1.5} />;
+    case "wrench":
+      return <Wrench className="size-4 text-muted-ink" strokeWidth={1.5} />;
+    default:
+      return <Smartphone className="size-4 text-muted-ink" strokeWidth={1.5} />;
+  }
+}
+
 function AboutPage() {
   useReveal();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-20 sm:space-y-24">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
       {/* ── PROFIL UTAMA ────────────────────────────────────────────────────── */}
       <section className="grid lg:grid-cols-12 gap-10 items-start">
-        <div className="lg:col-span-5 space-y-5">
-          <div className="relative rounded-xl overflow-hidden border border-ink-raised bg-ink-soft">
-            <img
-              src={PERSONAL_INFO.portraitImage}
-              alt="Foto Chandra Apriyanto"
-              width={912}
-              height={1104}
-              className="w-full aspect-[4/5] object-cover"
-            />
-            <div className="p-4 bg-ink border-t border-ink-raised">
-              <div className="flex items-center justify-between">
-                <span className="font-display font-bold text-lg text-paper">Chandra Apriyanto</span>
-                <span className="font-mono text-xs text-muted-ink">Indramayu, Jawa Barat</span>
+        <div className="lg:col-span-5 space-y-4">
+          <div className="rounded-2xl overflow-hidden border border-paper/[0.08] bg-ink-soft p-3">
+            <div className="rounded-xl overflow-hidden border border-paper/[0.08] bg-ink">
+              <img
+                src={PERSONAL_INFO.portraitImage}
+                alt="Foto Chandra Apriyanto"
+                width={1200}
+                height={1600}
+                fetchPriority="high"
+                decoding="async"
+                className="w-full aspect-[4/5] object-cover object-top"
+              />
+            </div>
+            <div className="pt-3 px-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display font-medium text-base text-paper">
+                  Chandra Apriyanto
+                </span>
+                <span className="font-mono text-xs text-muted-ink tabular-nums">
+                  IPK 3.80
+                </span>
               </div>
               <div className="font-mono text-xs text-muted-ink mt-1 flex items-center gap-1.5">
-                <MapPin className="size-3.5 text-ember" />
+                <MapPin className="size-3.5 text-muted-ink" strokeWidth={1.5} />
                 <span>{PERSONAL_INFO.location}</span>
               </div>
             </div>
@@ -63,33 +83,33 @@ function AboutPage() {
             <a
               href={PERSONAL_INFO.cvFile}
               download="Chandra-Apriyanto-CV.pdf"
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-ember font-mono text-xs uppercase tracking-wider font-bold text-ink hover:bg-amber-400 transition-colors shadow-sm"
+              className="w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-ember text-sm font-medium text-ink hover:bg-ember-soft transition-colors duration-150"
             >
-              <Download className="size-4" />
-              <span>Unduh Dokumen CV (PDF)</span>
+              <Download className="size-4" strokeWidth={1.5} />
+              <span>Unduh dokumen CV (PDF)</span>
             </a>
             <Link
               to="/contact"
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-lg border border-ink-raised font-mono text-xs uppercase tracking-wider text-paper hover:bg-ink-soft transition-colors"
+              className="w-full h-10 flex items-center justify-center gap-2 rounded-lg border border-paper/[0.08] bg-ink-soft text-sm font-medium text-paper hover:bg-ink-raised transition-colors duration-150"
             >
-              <span>Hubungi Langsung</span>
-              <ArrowUpRight className="size-3.5" />
+              <span>Hubungi langsung</span>
+              <ArrowUpRight className="size-4 text-muted-ink" strokeWidth={1.5} />
             </Link>
           </div>
         </div>
 
         <div className="lg:col-span-7 space-y-6">
-          <div className="space-y-2">
-            <span className="font-mono text-xs uppercase tracking-wider text-muted-ink">
-              Profil Lengkap &bull; D4 RPL POLINDRA (IPK 3.80) &bull; Founder Pepra Lab
+          <div className="space-y-3">
+            <span className="font-mono text-xs text-ember font-medium block">
+              Profil lengkap · D4 RPL POLINDRA (IPK 3.80) · Founder Pepra Lab
             </span>
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-paper tracking-tight leading-tight">
-              Rekayasa perangkat lunak berbasis logika terstruktur dan kebutuhan nyata.
+            <h1 className="font-display font-medium text-3xl sm:text-5xl text-paper tracking-tight leading-[1.12]">
+              Rekayasa perangkat lunak berbasis logika terstruktur dan kebutuhan nyata
             </h1>
           </div>
 
-          <div className="space-y-4 text-sm sm:text-base text-muted-ink leading-relaxed">
-            <p className="text-paper p-4 rounded-lg bg-ink-soft border border-ink-raised leading-relaxed font-medium">
+          <div className="space-y-4 text-sm sm:text-base text-paper-muted leading-relaxed">
+            <p className="text-paper p-5 rounded-xl bg-ink-soft border border-paper/[0.08] leading-relaxed">
               “{PERSONAL_INFO.summary}”
             </p>
 
@@ -108,39 +128,36 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* ── TACTICAL BOARD ──────────────────────────────────────────────────── */}
-      <section className="border-t border-ink-raised pt-12">
-        <TacticalFormation />
-      </section>
-
       {/* ── SKILLS CATEGORIES ───────────────────────────────────────────────── */}
-      <section className="border-t border-ink-raised pt-12">
-        <SectionHeading
-          badge="Keahlian Teknis"
-          title="Kompetensi &amp; Penguasaan Alat"
-          description="Daftar keahlian backend, basis data, antarmuka web, aplikasi mobile, dan penguasaan tooling yang saya gunakan pada proyek nyata."
-        />
+      <section className="border-t border-paper/[0.08] pt-12">
+        <div className="reveal">
+          <SectionHeading
+            badge="Keahlian teknis"
+            title="Kompetensi &amp; penguasaan alat"
+            description="Daftar keahlian backend, basis data, antarmuka web, aplikasi mobile, dan penguasaan tooling yang digunakan pada proyek nyata."
+          />
+        </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-          {SKILL_CATEGORIES.map((cat) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          {SKILL_CATEGORIES.map((cat, idx) => (
             <div
               key={cat.category}
-              className="rounded-xl border border-ink-raised bg-ink-soft p-5 flex flex-col justify-between"
+              className={`reveal reveal-delay-${(idx % 4) + 1} rounded-xl border border-paper/[0.08] bg-ink-soft p-5 flex flex-col justify-between`}
             >
               <div>
-                <h3 className="font-display font-bold text-base text-paper pb-3 border-b border-ink-raised mb-3">
+                <h3 className="font-display font-medium text-base text-paper pb-3 border-b border-paper/[0.08] mb-3">
                   {cat.category}
                 </h3>
                 <div className="space-y-2">
                   {cat.skills.map((skill) => (
                     <div
                       key={skill.name}
-                      className="flex items-center justify-between p-2 rounded bg-ink border border-ink-raised"
+                      className="flex items-center justify-between gap-2 p-2 rounded-lg bg-ink border border-paper/[0.06]"
                     >
-                      <span className="text-xs sm:text-sm text-paper">
+                      <span className="text-xs text-paper">
                         {skill.name}
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded font-semibold bg-ink-raised text-muted-ink">
+                      <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-ink-raised text-muted-ink shrink-0">
                         {skill.level}
                       </span>
                     </div>
@@ -153,93 +170,115 @@ function AboutPage() {
       </section>
 
       {/* ── PENDIDIKAN ──────────────────────────────────────────────────────── */}
-      <section className="border-t border-ink-raised pt-12">
-        <SectionHeading
-          badge="Pendidikan Formal"
-          title="Riwayat Pendidikan &amp; Kualifikasi"
-          description="Latar belakang akademik yang membentuk dasar pemikiran rekayasa perangkat lunak dan analisis sistem saya."
-        />
+      <section className="border-t border-paper/[0.08] pt-12">
+        <div className="reveal">
+          <SectionHeading
+            badge="Pendidikan formal"
+            title="Riwayat pendidikan &amp; kualifikasi"
+            description="Latar belakang akademik yang membentuk dasar pemikiran rekayasa perangkat lunak dan analisis sistem."
+          />
+        </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          {EDUCATIONS.map((edu) => (
-            <div key={edu.institution} className="p-6 rounded-xl border border-ink-raised bg-ink-soft space-y-2.5">
+          {EDUCATIONS.map((edu, idx) => (
+            <div
+              key={edu.institution}
+              className={`reveal reveal-delay-${(idx % 2) + 1} p-6 rounded-xl border border-paper/[0.08] bg-ink-soft space-y-2.5`}
+            >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-ember font-medium">{edu.period}</span>
-                <span className="font-mono text-xs px-2 py-0.5 rounded bg-ink border border-ink-raised text-paper">
+                <span className="font-mono text-xs text-ember font-medium tabular-nums">
+                  {edu.period}
+                </span>
+                <span className="font-mono text-xs px-2.5 py-0.5 rounded-md bg-ink border border-paper/[0.08] text-paper tabular-nums">
                   {edu.gpa}
                 </span>
               </div>
-              <h3 className="font-display font-bold text-xl text-paper">{edu.degree}</h3>
-              <div className="font-display font-medium text-sm text-muted-ink">{edu.institution}</div>
-              <p className="text-xs sm:text-sm text-muted-ink leading-relaxed pt-1">{edu.details}</p>
+              <h3 className="font-display font-medium text-xl text-paper">{edu.degree}</h3>
+              <div className="text-sm text-paper-muted">{edu.institution}</div>
+              <p className="text-xs sm:text-sm text-paper-muted leading-relaxed pt-1">
+                {edu.details}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ── PRINSIP KERJA ───────────────────────────────────────────────────── */}
-      <section className="border-t border-ink-raised pt-12">
-        <SectionHeading
-          badge="Prinsip Profesional"
-          title="Standar &amp; Etika Kerja"
-          description="Nilai-nilai yang saya pegang saat mengembangkan sistem mandiri maupun berkolaborasi dalam tim teknis."
-        />
+      <section className="border-t border-paper/[0.08] pt-12">
+        <div className="reveal">
+          <SectionHeading
+            badge="Prinsip profesional"
+            title="Standar &amp; etika kerja"
+            description="Nilai-nilai yang dipegang saat mengembangkan sistem mandiri maupun berkolaborasi dalam tim teknis."
+          />
+        </div>
 
         <div className="grid md:grid-cols-2 gap-5">
-          {WORK_PRINCIPLES.map((principle) => (
+          {WORK_PRINCIPLES.map((principle, idx) => (
             <div
               key={principle.title}
-              className="p-6 rounded-xl border border-ink-raised bg-ink-soft"
+              className={`reveal reveal-delay-${(idx % 4) + 1} p-6 rounded-xl border border-paper/[0.08] bg-ink-soft`}
             >
-              <h3 className="font-display font-bold text-lg text-paper">{principle.title}</h3>
-              <p className="text-muted-ink text-xs sm:text-sm leading-relaxed mt-2">{principle.description}</p>
+              <div className="font-mono text-xs text-ember mb-2 tabular-nums">
+                {principle.number}
+              </div>
+              <h3 className="font-display font-medium text-lg text-paper">
+                {principle.title}
+              </h3>
+              <p className="text-paper-muted text-xs sm:text-sm leading-relaxed mt-2">
+                {principle.description}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ── MINAT & AKTIVITAS PERSONAL ──────────────────────────────────────── */}
-      <section className="border-t border-ink-raised pt-12">
-        <SectionHeading
-          badge="Aktivitas"
-          title="Minat &amp; Eksplorasi di Luar Kode"
-          description="Aktivitas yang melengkapi perspektif saya dalam memecahkan masalah sistematis."
-        />
+      <section className="border-t border-paper/[0.08] pt-12">
+        <div className="reveal">
+          <SectionHeading
+            badge="Aktivitas"
+            title="Minat &amp; eksplorasi di luar kode"
+            description="Aktivitas yang melengkapi perspektif dalam memecahkan masalah sistematis."
+          />
+        </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {FUN_FACTS.map((fact) => (
+          {FUN_FACTS.map((fact, idx) => (
             <div
               key={fact.fact}
-              className="p-5 rounded-xl border border-ink-raised bg-ink-soft flex flex-col justify-between"
+              className={`reveal reveal-delay-${(idx % 4) + 1} p-5 rounded-xl border border-paper/[0.08] bg-ink-soft flex flex-col gap-3`}
             >
-              <div className="text-2xl mb-3">{fact.icon}</div>
-              <p className="text-xs sm:text-sm text-paper/90 leading-relaxed">{fact.fact}</p>
+              <div className="size-8 rounded-lg bg-ink border border-paper/[0.08] grid place-items-center">
+                <FactIcon name={fact.icon} />
+              </div>
+              <p className="text-xs sm:text-sm text-paper-muted leading-relaxed">{fact.fact}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ── FINAL CTA ───────────────────────────────────────────────────────── */}
-      <section className="border-t border-ink-raised pt-12 text-center">
+      <section className="reveal border-t border-paper/[0.08] pt-12 text-center">
         <div className="max-w-xl mx-auto space-y-4">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-paper">
-            Tertarik Merekrut atau Berdiskusi Proyek?
+          <h2 className="font-display font-medium text-2xl sm:text-3xl text-paper">
+            Tertarik merekrut atau berdiskusi proyek
           </h2>
-          <p className="text-muted-ink text-sm sm:text-base">
-            Saya siap berkontribusi pada tim software engineering Anda atau mendiskusikan kebutuhan sistem aplikasi Anda.
+          <p className="text-paper-muted text-sm sm:text-base">
+            Siap berkontribusi pada tim software engineering Anda atau mendiskusikan kebutuhan sistem aplikasi Anda.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center rounded-lg bg-ember px-6 py-3 font-mono text-xs uppercase tracking-wider font-bold text-ink hover:bg-amber-400 transition-colors shadow-sm"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-ember px-5 text-sm font-medium text-ink hover:bg-ember-soft transition-colors duration-150"
             >
-              Hubungi Sekarang
+              Hubungi sekarang
             </Link>
             <Link
               to="/projects"
-              className="inline-flex items-center justify-center rounded-lg border border-ink-raised bg-ink-soft px-5 py-3 font-mono text-xs uppercase tracking-wider text-paper hover:border-paper/30 transition-colors"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-paper/[0.08] bg-ink-soft px-5 text-sm font-medium text-paper hover:bg-ink-raised transition-colors duration-150"
             >
-              Lihat 8 Proyek Saya
+              Lihat 8 proyek
             </Link>
           </div>
         </div>

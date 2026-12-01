@@ -1,9 +1,9 @@
-import heroFeature from "@/assets/hero-feature.jpg";
-import portrait from "@/assets/portrait.jpg";
-import workLumen from "@/assets/work-lumen.jpg";
-import workPulse from "@/assets/work-pulse.jpg";
-import workSolace from "@/assets/work-solace.jpg";
-import workCadence from "@/assets/work-cadence.jpg";
+import heroFeature from "@/assets/hero-feature.webp";
+import portrait from "@/assets/portrait.webp";
+import workLumen from "@/assets/work-lumen.webp";
+import workPulse from "@/assets/work-pulse.webp";
+import workSolace from "@/assets/work-solace.webp";
+import workCadence from "@/assets/work-cadence.webp";
 
 import type {
   Project,
@@ -79,19 +79,19 @@ export const WORK_PRINCIPLES = [
 
 export const FUN_FACTS = [
   {
-    icon: "🚀",
+    icon: "rocket",
     fact: "Founder di Pepra Lab — Menginisiasi startup teknologi tahap awal bersama 4 co-founder, menangani perancangan produk SaaS pendidikan hingga website company profile dan portal berita klien.",
   },
   {
-    icon: "⚽",
-    fact: "Penggemar sepak bola & taktik lapangan — Mengagumi peran playmaker nomor 10 yang membaca ruang, mengatur tempo, dan menghubungkan lini. Filosofi visi dan distribusi bola ini saya terapkan saat merancang arsitektur sistem.",
+    icon: "layers",
+    fact: "Arsitektur & algoritma pengambilan keputusan — Berfokus pada perancangan basis data relasional PostgreSQL/MySQL serta penerapan metode Simple Additive Weighting (SAW) dan validasi end-to-end.",
   },
   {
-    icon: "🔧",
+    icon: "wrench",
     fact: "Alumni SMK Teknik Kendaraan Ringan — Pengalaman membongkar mesin mekanis melatih logika diagnosis sistem yang terstruktur, teliti hingga ke detail terkecil, dan tahan banting saat debugging error.",
   },
   {
-    icon: "📱",
+    icon: "smartphone",
     fact: "Eksplorasi Mobile & IoT — Menguasai Flutter & Dart untuk aplikasi kepegawaian multi-role, serta simulasi logika mikrokontroler (ESP32/Arduino) di platform Wokwi di waktu luang.",
   },
 ];

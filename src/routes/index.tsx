@@ -7,16 +7,14 @@ import {
   MessageCircle,
   CheckCircle2,
   Clock,
-  BookOpen,
   ArrowUpRight,
 } from "lucide-react";
 
 import { useReveal } from "@/hooks/use-reveal";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { MatchTicker } from "@/components/football/MatchTicker";
-import { TacticalFormation } from "@/components/football/TacticalFormation";
-import { PlayerCard } from "@/components/football/PlayerCard";
+import { EngineerProfileCard } from "@/components/editorial/EngineerProfileCard";
+import { CapabilitiesMatrix } from "@/components/editorial/CapabilitiesMatrix";
 import {
   PERSONAL_INFO,
   HIGHLIGHT_STATS,
@@ -47,33 +45,35 @@ export const Route = createFileRoute("/")({
   component: IndexPage,
 });
 
-const TECH_LOGOS = [
-  "Laravel",
-  "PHP",
-  "Flutter",
-  "MySQL",
-  "PostgreSQL",
-  "REST API",
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "Bootstrap",
-  "Tailwind",
-  "AJAX",
-  "Vite",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Vue.js",
-  "Dart",
-  "Supabase",
-  "Firebase",
-  "OneSignal",
-  "Git",
-  "Python",
-  "Figma",
-  "Wokwi",
-  "RBAC",
+const TECH_GROUPS = [
+  {
+    group: "Backend & Data",
+    items: ["Laravel", "PHP", "MySQL", "PostgreSQL", "REST API", "Supabase"],
+  },
+  {
+    group: "Frontend Web",
+    items: [
+      "React",
+      "TypeScript",
+      "Tailwind",
+      "Next.js",
+      "Vue.js",
+      "Vite",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "AJAX",
+    ],
+  },
+  {
+    group: "Mobile & Notifikasi",
+    items: ["Flutter", "Dart", "Firebase", "OneSignal"],
+  },
+  {
+    group: "Tooling & Keamanan",
+    items: ["Git", "RBAC", "Python", "Figma", "Wokwi"],
+  },
 ];
 
 function IndexPage() {
@@ -82,212 +82,202 @@ function IndexPage() {
   const recentArticles = BLOG_POSTS.slice(0, 2);
 
   return (
-    <div className="space-y-20 sm:space-y-28 pb-16">
+    <div className="space-y-20 sm:space-y-24 pb-20">
       {/* ── HERO SECTION ────────────────────────────────────────────────────── */}
-      <section className="relative pt-6 sm:pt-12 pb-4">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          {/* Availability Status Indicator */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-ink-soft border border-ink-raised font-mono text-xs text-paper mb-6">
-            <span className="size-2 rounded-full bg-turf" />
-            <span className="text-muted-ink">Status:</span>
-            <span className="text-paper font-medium">{PERSONAL_INFO.availability}</span>
-          </div>
-
+      <section className="pt-10 sm:pt-16 pb-4">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Hero Text */}
             <div className="lg:col-span-7 flex flex-col gap-6">
+              <div className="inline-flex items-center gap-2 font-mono text-xs text-paper-muted">
+                <span className="size-2 rounded-full bg-turf shrink-0" />
+                <span>{PERSONAL_INFO.availability}</span>
+              </div>
+
               <div className="space-y-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-muted-ink block">
-                  Fullstack Developer &bull; Mobile Developer &bull; Founder Pepra Lab
-                </span>
-                <h1 className="font-display font-extrabold tracking-tight text-4xl sm:text-6xl text-paper leading-[1.08]">
-                  Membangun sistem web dan aplikasi mobile yang andal untuk kebutuhan nyata.
+                <p className="font-mono text-xs text-ember font-medium">
+                  Fullstack Developer · Mobile Developer · Founder Pepra Lab
+                </p>
+                <h1 className="font-display font-medium tracking-[-0.025em] text-4xl sm:text-5xl text-paper leading-[1.08]">
+                  Membangun sistem web dan aplikasi mobile yang andal untuk kebutuhan nyata
                 </h1>
               </div>
 
-              <p className="text-base sm:text-lg text-muted-ink leading-relaxed max-w-2xl">
-                Lulusan D4 Rekayasa Perangkat Lunak POLINDRA (IPK 3.80) dengan rekam jejak mengerjakan 8 proyek aplikasi web dan mobile sejak 2023, dari frontend developer hingga fullstack dan mobile developer. Terbiasa membangun sistem berbasis Laravel, Flutter, dan React dengan REST API, PostgreSQL/MySQL, dan Supabase, termasuk dashboard analitik real-time, CMS multi-peran, dan notifikasi multi-kanal.
+              <p className="text-base sm:text-lg text-paper-muted leading-relaxed max-w-2xl">
+                Lulusan D4 Rekayasa Perangkat Lunak POLINDRA (IPK 3.80) dengan rekam jejak mengerjakan 8 proyek aplikasi web dan mobile sejak 2023. Terbiasa membangun sistem berbasis Laravel, Flutter, dan React dengan REST API, PostgreSQL/MySQL, serta Supabase.
               </p>
 
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* Primary + Secondary Action */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   to="/projects"
-                  className="inline-flex items-center justify-center rounded-lg bg-ember px-6 py-3 font-mono text-xs uppercase tracking-wider font-bold text-ink hover:bg-amber-400 transition-colors shadow-sm"
+                  className="inline-flex h-11 items-center justify-center rounded-lg bg-ember px-5 text-sm font-medium text-ink hover:bg-ember-soft transition-colors duration-150 active:scale-[0.98]"
                 >
-                  Lihat Studi Kasus Proyek
+                  Lihat studi kasus proyek
                 </Link>
 
                 <a
                   href={PERSONAL_INFO.cvFile}
                   download="Chandra-Apriyanto-CV.pdf"
-                  className="inline-flex items-center gap-2 rounded-lg border border-ink-raised bg-ink-soft px-5 py-3 font-mono text-xs uppercase tracking-wider text-paper hover:border-paper/30 transition-colors"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-paper/[0.08] bg-ink-soft px-5 text-sm font-medium text-paper hover:bg-ink-raised transition-colors duration-150"
                 >
-                  <Download className="size-3.5 text-ember" />
-                  <span>Unduh CV (PDF)</span>
+                  <Download className="size-4 text-muted-ink" strokeWidth={1.5} />
+                  <span>Unduh CV</span>
                 </a>
-
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-muted-ink hover:text-paper px-3 py-3 transition-colors"
-                >
-                  <span>Hubungi Saya</span>
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
               </div>
 
-              {/* Quick Contacts */}
-              <div className="flex items-center gap-3 pt-2 font-mono text-xs text-muted-ink">
+              {/* Quiet Direct Links */}
+              <div className="pt-4 border-t border-paper/[0.08] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-muted-ink">
                 <a
                   href={PERSONAL_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-md border border-ink-raised bg-ink-soft hover:border-paper/30 hover:text-paper transition-all flex items-center gap-2 text-paper font-medium"
+                  className="inline-flex items-center gap-1.5 text-paper-muted hover:text-paper transition-colors duration-150 tabular-nums"
                 >
-                  <MessageCircle className="size-3.5 text-turf" />
-                  <span>WhatsApp: {PERSONAL_INFO.phone}</span>
+                  <MessageCircle className="size-3.5 text-turf" strokeWidth={1.5} />
+                  <span>WhatsApp · {PERSONAL_INFO.phone}</span>
                 </a>
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}
-                  className="p-2 rounded-md border border-ink-raised bg-ink-soft hover:border-paper/30 hover:text-paper transition-all"
-                  aria-label="Email Chandra"
+                  className="inline-flex items-center gap-1.5 hover:text-paper transition-colors duration-150"
                 >
-                  <Mail className="size-3.5" />
+                  <Mail className="size-3.5" strokeWidth={1.5} />
+                  <span>Email</span>
                 </a>
                 <a
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-md border border-ink-raised bg-ink-soft hover:border-paper/30 hover:text-paper transition-all"
-                  aria-label="GitHub Chandra"
+                  className="inline-flex items-center gap-1.5 hover:text-paper transition-colors duration-150"
                 >
-                  <Github className="size-3.5" />
+                  <Github className="size-3.5" strokeWidth={1.5} />
+                  <span>GitHub</span>
                 </a>
                 <a
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-md border border-ink-raised bg-ink-soft hover:border-paper/30 hover:text-paper transition-all"
-                  aria-label="LinkedIn Chandra"
+                  className="inline-flex items-center gap-1.5 hover:text-paper transition-colors duration-150"
                 >
-                  <Linkedin className="size-3.5" />
+                  <Linkedin className="size-3.5" strokeWidth={1.5} />
+                  <span>LinkedIn</span>
                 </a>
               </div>
             </div>
 
-            {/* Hero Visual: Tactical Squad Card */}
-            <div className="lg:col-span-5 flex justify-center">
-              <PlayerCard />
+            {/* Hero Visual: Editorial Profile Frame */}
+            <div className="lg:col-span-5">
+              <EngineerProfileCard />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── TICKER ──────────────────────────────────────────────────────────── */}
-      <MatchTicker />
-
       {/* ── HIGHLIGHT STATS ─────────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="reveal grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-paper/[0.08] rounded-2xl border border-paper/[0.08] bg-ink-soft overflow-hidden">
           {HIGHLIGHT_STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-xl border border-ink-raised bg-ink-soft p-5 transition-colors hover:border-paper/20"
-            >
-              <div className="font-mono font-bold text-2xl sm:text-3xl text-paper tracking-tight">
+            <div key={stat.label} className="p-6 flex flex-col justify-between">
+              <div className="font-mono font-medium text-2xl sm:text-3xl text-paper tracking-tight tabular-nums">
                 {stat.value}
               </div>
-              <div className="font-display font-semibold text-sm text-paper mt-1">
-                {stat.label}
-              </div>
-              <div className="font-mono text-xs text-muted-ink mt-0.5">
-                {stat.sub}
+              <div className="mt-3">
+                <div className="text-sm font-medium text-paper">
+                  {stat.label}
+                </div>
+                <div className="font-mono text-xs text-muted-ink mt-0.5">
+                  {stat.sub}
+                </div>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ── TACTICAL FORMATION BOARD ────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <TacticalFormation />
+      {/* ── CAPABILITIES & ARCHITECTURE MATRIX ──────────────────────────────── */}
+      <section className="reveal mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <CapabilitiesMatrix />
       </section>
 
       {/* ── FEATURED PROJECTS ───────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <SectionHeading
-            badge="Portofolio Proyek"
-            title="Studi Kasus Sistem Nyata"
-            description="8 aplikasi web dan mobile yang dibangun untuk memecahkan kebutuhan operasional nyata: portal berita Cuplik.com, platform undangan Buwuh.com, SIMPEG Mobile PERUMDAM, sistem SPK UKT, SuperApps BTP, dan lainnya."
-          />
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="[&>div]:mb-0">
+            <SectionHeading
+              badge="Portofolio proyek"
+              title="Studi kasus sistem nyata"
+              description="8 aplikasi web dan mobile yang dibangun untuk kebutuhan operasional nyata: portal berita Cuplik.com, platform undangan Buwuh.com, SIMPEG Mobile PERUMDAM, dan SPK UKT POLINDRA."
+            />
+          </div>
           <Link
             to="/projects"
-            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-ink hover:text-paper font-medium transition-colors pb-1"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-paper-muted hover:text-paper transition-colors duration-150 shrink-0 pb-1"
           >
-            <span>Semua Proyek ({PROJECTS.length})</span>
-            <ArrowUpRight className="size-3.5" />
+            <span className="tabular-nums">Semua proyek ({PROJECTS.length})</span>
+            <ArrowUpRight className="size-4 text-muted-ink" strokeWidth={1.5} />
           </Link>
         </div>
 
         <div className="space-y-6">
           {featuredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} featuredLayout={true} />
+            <div key={project.slug} className="reveal">
+              <ProjectCard project={project} featuredLayout={true} />
+            </div>
           ))}
         </div>
       </section>
 
       {/* ── PROFILE & BACKGROUND ────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="rounded-2xl border border-ink-raised bg-ink-soft p-8 sm:p-12 grid lg:grid-cols-12 gap-10 items-center">
+      <section className="reveal mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-paper/[0.08] bg-ink-soft p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <span className="font-mono text-xs uppercase tracking-wider text-muted-ink">
-              Latar Belakang &amp; Disiplin Kerja
+            <span className="font-mono text-xs text-ember font-medium block">
+              Latar belakang &amp; disiplin kerja
             </span>
-            <h2 className="font-display font-bold text-2xl sm:text-4xl text-paper tracking-tight leading-snug">
-              Ketelitian diagnosis mekanis dipadukan dengan rekayasa perangkat lunak modern.
+            <h2 className="font-display font-medium text-2xl sm:text-3xl text-paper tracking-tight leading-snug">
+              Ketelitian diagnosis mekanis dipadukan dengan rekayasa perangkat lunak modern
             </h2>
-            <p className="text-muted-ink text-sm sm:text-base leading-relaxed">
-              Latar belakang kejuruan otomotif melatih logika pemecahan masalah yang sistematis dan teliti hingga level komponen terkecil. Di bangku perkuliahan D4 RPL POLINDRA (IPK 3.80), magang industri di Bandung Techno Park, serta inisiatif mendirikan Pepra Lab, prinsip ini saya terapkan untuk merancang arsitektur database relasional, REST API yang aman, serta antarmuka responsif web dan mobile.
+            <p className="text-paper-muted text-sm sm:text-base leading-relaxed">
+              Latar belakang kejuruan otomotif melatih logika pemecahan masalah yang sistematis hingga level komponen terkecil. Di perkuliahan D4 RPL POLINDRA (IPK 3.80), magang industri di Bandung Techno Park, serta inisiatif mendirikan Pepra Lab, prinsip ini saya terapkan untuk merancang arsitektur database relasional, REST API yang aman, serta antarmuka responsif web dan mobile.
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 rounded-lg bg-ember px-5 py-2.5 font-mono text-xs uppercase tracking-wider font-bold text-ink hover:bg-amber-400 transition-colors"
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-ember px-4 text-sm font-medium text-ink hover:bg-ember-soft transition-colors duration-150"
               >
-                <span>Baca Profil Lengkap</span>
+                Baca profil lengkap
               </Link>
               <Link
                 to="/experience"
-                className="inline-flex items-center gap-2 rounded-lg border border-ink-raised px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-paper hover:bg-ink-raised transition-colors"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-paper/[0.08] bg-ink px-4 text-sm font-medium text-paper hover:bg-ink-raised transition-colors duration-150"
               >
-                <span>Riwayat Pengalaman</span>
+                Riwayat pengalaman
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-            <div className="p-4 rounded-xl border border-ink-raised bg-ink">
-              <div className="font-display font-semibold text-base text-paper">Utama</div>
-              <p className="text-xs text-muted-ink mt-1.5 leading-relaxed">
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="p-4 rounded-xl border border-paper/[0.08] bg-ink">
+              <div className="text-sm font-medium text-paper">Utama</div>
+              <p className="text-xs text-paper-muted mt-1.5 leading-relaxed">
                 Laravel, PHP, Flutter, MySQL, PostgreSQL, dan REST API.
               </p>
             </div>
-            <div className="p-4 rounded-xl border border-ink-raised bg-ink">
-              <div className="font-display font-semibold text-base text-paper">Frontend</div>
-              <p className="text-xs text-muted-ink mt-1.5 leading-relaxed">
+            <div className="p-4 rounded-xl border border-paper/[0.08] bg-ink">
+              <div className="text-sm font-medium text-paper">Frontend</div>
+              <p className="text-xs text-paper-muted mt-1.5 leading-relaxed">
                 HTML, CSS, JS, Bootstrap, Tailwind, AJAX, Vite, TS, React, Next.js, dan Vue.js.
               </p>
             </div>
-            <div className="p-4 rounded-xl border border-ink-raised bg-ink">
-              <div className="font-display font-semibold text-base text-paper">Mobile &amp; Cloud</div>
-              <p className="text-xs text-muted-ink mt-1.5 leading-relaxed">
+            <div className="p-4 rounded-xl border border-paper/[0.08] bg-ink">
+              <div className="text-sm font-medium text-paper">Mobile &amp; Cloud</div>
+              <p className="text-xs text-paper-muted mt-1.5 leading-relaxed">
                 Dart, Supabase, Firebase, dan OneSignal.
               </p>
             </div>
-            <div className="p-4 rounded-xl border border-ink-raised bg-ink">
-              <div className="font-display font-semibold text-base text-paper">Tools &amp; Lainnya</div>
-              <p className="text-xs text-muted-ink mt-1.5 leading-relaxed">
+            <div className="p-4 rounded-xl border border-paper/[0.08] bg-ink">
+              <div className="text-sm font-medium text-paper">Tools &amp; Lainnya</div>
+              <p className="text-xs text-paper-muted mt-1.5 leading-relaxed">
                 Git, Python, Figma, Wokwi, dan RBAC.
               </p>
             </div>
@@ -295,82 +285,103 @@ function IndexPage() {
         </div>
       </section>
 
-      {/* ── TECH STACK ──────────────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <SectionHeading
-          badge="Teknologi"
-          title="Alat &amp; Bahasa Pemrograman"
-          description="Teknologi yang saya gunakan secara langsung dalam membangun aplikasi dan sistem data."
-        />
+      {/* ── TECH STACK SPECIFICATION ────────────────────────────────────────── */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="reveal">
+          <SectionHeading
+            badge="Teknologi"
+            title="Alat &amp; bahasa pemrograman"
+            description="Teknologi yang digunakan secara langsung dalam pengembangan aplikasi web, mobile, dan basis data produksi."
+          />
+        </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-          {TECH_LOGOS.map((tech) => (
+        <div className="rounded-2xl border border-paper/[0.08] bg-ink-soft divide-y divide-paper/[0.08]">
+          {TECH_GROUPS.map((row, idx) => (
             <div
-              key={tech}
-              className="p-4 rounded-lg border border-ink-raised bg-ink-soft hover:border-paper/20 transition-colors flex flex-col items-center justify-center text-center"
+              key={row.group}
+              className={`reveal reveal-delay-${(idx % 4) + 1} p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8`}
             >
-              <span className="font-display font-medium text-sm text-paper">
-                {tech}
-              </span>
-              <span className="font-mono text-[10px] text-muted-ink mt-1">Terpakai di Proyek</span>
+              <div className="font-mono text-xs text-muted-ink sm:w-44 shrink-0">
+                {row.group}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {row.items.map((tech) => (
+                  <span
+                    key={tech}
+                    className="font-mono text-xs px-2.5 py-1 rounded-md bg-ink border border-paper/[0.08] text-paper"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>
       </section>
 
       {/* ── SERVICES / PACKAGES ─────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <SectionHeading
-            badge="Layanan Teknis"
-            title="Paket Pengembangan &amp; Solusi"
-            description="Pilihan lingkup kerja untuk pembangunan website kustom, sistem pendukung keputusan, integrasi backend, dan aplikasi mobile."
-          />
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="[&>div]:mb-0">
+            <SectionHeading
+              badge="Layanan teknis"
+              title="Paket pengembangan &amp; solusi"
+              description="Pilihan lingkup kerja untuk website kustom, sistem pendukung keputusan, integrasi backend, dan aplikasi mobile."
+            />
+          </div>
           <Link
             to="/services"
-            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-ink hover:text-paper font-medium transition-colors pb-1"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-paper-muted hover:text-paper transition-colors duration-150 shrink-0 pb-1"
           >
-            <span>Rincian Layanan &amp; FAQ</span>
-            <ArrowUpRight className="size-3.5" />
+            <span>Rincian layanan &amp; FAQ</span>
+            <ArrowUpRight className="size-4 text-muted-ink" strokeWidth={1.5} />
           </Link>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {SERVICE_PACKAGES.map((pkg) => (
+          {SERVICE_PACKAGES.map((pkg, idx) => (
             <div
               key={pkg.id}
-              className={`relative rounded-xl border p-6 flex flex-col justify-between transition-colors ${
+              className={`reveal reveal-delay-${(idx % 4) + 1} rounded-2xl border p-6 flex flex-col justify-between transition-colors duration-150 ${
                 pkg.popular
-                  ? "border-ember bg-ink-soft shadow-sm"
-                  : "border-ink-raised bg-ink-soft hover:border-paper/20"
+                  ? "border-ember/50 bg-ink-soft shadow-[inset_0_1px_0_rgba(245,158,11,0.18)]"
+                  : "border-paper/[0.08] bg-ink-soft hover:border-paper/[0.16]"
               }`}
             >
-              {pkg.popular && (
-                <div className="absolute -top-3 left-5 font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-ember text-ink font-bold">
-                  {pkg.badge}
-                </div>
-              )}
-
               <div>
-                <div className="font-mono text-xs text-muted-ink">{pkg.targetAudience}</div>
-                <h3 className="font-display font-bold text-lg text-paper mt-1">{pkg.title}</h3>
-                <p className="text-xs text-muted-ink mt-2 leading-relaxed">{pkg.description}</p>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-mono text-xs text-muted-ink">
+                    {pkg.targetAudience}
+                  </span>
+                  {pkg.popular && (
+                    <span className="font-mono text-[11px] text-ember font-medium">
+                      {pkg.badge}
+                    </span>
+                  )}
+                </div>
 
-                <div className="mt-5 pt-4 border-t border-ink-raised">
-                  <div className="font-mono text-[10px] text-muted-ink uppercase tracking-wider">Mulai dari</div>
-                  <div className="font-display font-bold text-xl text-paper mt-0.5">
+                <h3 className="font-display font-medium text-lg text-paper mt-1">
+                  {pkg.title}
+                </h3>
+                <p className="text-xs text-paper-muted mt-2 leading-relaxed">
+                  {pkg.description}
+                </p>
+
+                <div className="mt-5 pt-4 border-t border-paper/[0.08]">
+                  <div className="font-mono text-xs text-muted-ink">Mulai dari</div>
+                  <div className="font-mono font-medium text-xl text-paper mt-0.5 tabular-nums">
                     {pkg.startingPrice}
                   </div>
-                  <div className="font-mono text-xs text-muted-ink mt-1 flex items-center gap-1.5">
-                    <Clock className="size-3.5 text-ember" />
+                  <div className="font-mono text-xs text-muted-ink mt-1.5 flex items-center gap-1.5 tabular-nums">
+                    <Clock className="size-3.5 text-muted-ink" strokeWidth={1.5} />
                     <span>Estimasi {pkg.duration}</span>
                   </div>
                 </div>
 
-                <ul className="mt-5 space-y-2 text-xs text-paper/90">
+                <ul className="mt-5 space-y-2 text-xs text-paper-muted">
                   {pkg.features.slice(0, 4).map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <CheckCircle2 className="size-3.5 text-turf shrink-0 mt-0.5" />
+                      <CheckCircle2 className="size-4 text-turf shrink-0 mt-0.5" strokeWidth={1.5} />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -380,14 +391,14 @@ function IndexPage() {
               <div className="mt-6 pt-3">
                 <Link
                   to="/contact"
-                  className={`w-full flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors ${
+                  className={`w-full h-10 flex items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-colors duration-150 ${
                     pkg.popular
-                      ? "bg-ember text-ink hover:bg-amber-400"
-                      : "border border-ink-raised text-paper hover:bg-ink-raised"
+                      ? "bg-ember text-ink hover:bg-ember-soft"
+                      : "border border-paper/[0.08] bg-ink text-paper hover:bg-ink-raised"
                   }`}
                 >
                   <span>Konsultasikan</span>
-                  <ArrowUpRight className="size-3" />
+                  <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
             </div>
@@ -396,27 +407,29 @@ function IndexPage() {
       </section>
 
       {/* ── TESTIMONIALS ────────────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <SectionHeading
-          badge="Rekomendasi"
-          title="Ulasan Dosen &amp; Supervisor"
-          description="Evaluasi kinerja dan catatan kerja sama dari pembimbing akademik dan mentor magang industri."
-        />
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="reveal">
+          <SectionHeading
+            badge="Rekomendasi"
+            title="Ulasan dosen &amp; supervisor"
+            description="Evaluasi kinerja dan catatan kerja sama dari pembimbing akademik serta mentor magang industri."
+          />
+        </div>
 
         <div className="grid md:grid-cols-3 gap-5">
-          {TESTIMONIALS.map((t) => (
+          {TESTIMONIALS.map((t, idx) => (
             <figure
               key={t.name}
-              className="rounded-xl border border-ink-raised bg-ink-soft p-6 flex flex-col justify-between hover:border-paper/20 transition-colors"
+              className={`reveal reveal-delay-${(idx % 3) + 1} rounded-2xl border border-paper/[0.08] bg-ink-soft p-6 flex flex-col justify-between`}
             >
               <blockquote className="text-sm text-paper/90 leading-relaxed">
                 “{t.quote}”
               </blockquote>
 
-              <figcaption className="mt-6 pt-4 border-t border-ink-raised">
-                <div className="font-display font-bold text-sm text-paper">{t.name}</div>
+              <figcaption className="mt-6 pt-4 border-t border-paper/[0.08]">
+                <div className="font-display font-medium text-sm text-paper">{t.name}</div>
                 <div className="font-mono text-xs text-ember mt-0.5">{t.role}</div>
-                <div className="font-mono text-[11px] text-muted-ink">{t.company}</div>
+                <div className="font-mono text-xs text-muted-ink">{t.company}</div>
               </figcaption>
             </figure>
           ))}
@@ -424,52 +437,62 @@ function IndexPage() {
       </section>
 
       {/* ── RECENT ARTICLES ─────────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <SectionHeading
-            badge="Catatan Teknis"
-            title="Dokumentasi &amp; Pembelajaran"
-            description="Catatan implementasi algoritma SPK SAW, integrasi Midtrans payment gateway, dan manajemen query SQL."
-          />
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="[&>div]:mb-0">
+            <SectionHeading
+              badge="Catatan teknis"
+              title="Dokumentasi &amp; pembelajaran"
+              description="Catatan implementasi algoritma SPK SAW, integrasi payment gateway, dan desain REST API PostgreSQL."
+            />
+          </div>
           <Link
             to="/blog"
-            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-ink hover:text-paper font-medium transition-colors pb-1"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-paper-muted hover:text-paper transition-colors duration-150 shrink-0 pb-1"
           >
-            <span>Semua Catatan</span>
-            <ArrowUpRight className="size-3.5" />
+            <span>Semua catatan</span>
+            <ArrowUpRight className="size-4 text-muted-ink" strokeWidth={1.5} />
           </Link>
         </div>
 
         <div className="grid md:grid-cols-2 gap-5">
-          {recentArticles.map((post) => (
+          {recentArticles.map((post, idx) => (
             <article
               key={post.slug}
-              className="rounded-xl border border-ink-raised bg-ink-soft p-6 hover:border-paper/20 transition-colors flex flex-col justify-between"
+              className={`reveal reveal-delay-${(idx % 2) + 1} rounded-2xl border border-paper/[0.08] bg-ink-soft p-6 hover:border-paper/[0.16] transition-colors duration-150 flex flex-col justify-between`}
             >
               <div>
-                <div className="flex items-center justify-between text-xs font-mono text-muted-ink mb-3">
+                <div className="flex items-center justify-between text-xs font-mono text-muted-ink mb-3 tabular-nums">
                   <span className="text-ember font-medium">{post.category}</span>
                   <span>{post.readTime}</span>
                 </div>
 
-                <h3 className="font-display font-bold text-xl text-paper hover:text-ember transition-colors">
-                  <Link to="/blog/$slug" params={{ slug: post.slug }}>{post.title}</Link>
+                <h3 className="font-display font-medium text-lg sm:text-xl text-paper">
+                  <Link
+                    to="/blog/$slug"
+                    params={{ slug: post.slug }}
+                    className="hover:text-ember transition-colors duration-150"
+                  >
+                    {post.title}
+                  </Link>
                 </h3>
 
-                <p className="text-xs sm:text-sm text-muted-ink mt-2 leading-relaxed line-clamp-2">
+                <p className="text-sm text-paper-muted mt-2 leading-relaxed line-clamp-2">
                   {post.description}
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-ink-raised flex items-center justify-between">
-                <span className="font-mono text-xs text-muted-ink">{post.publishedAt}</span>
+              <div className="mt-5 pt-4 border-t border-paper/[0.08] flex items-center justify-between">
+                <span className="font-mono text-xs text-muted-ink tabular-nums">
+                  {post.publishedAt}
+                </span>
                 <Link
                   to="/blog/$slug"
                   params={{ slug: post.slug }}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-paper font-medium hover:text-ember transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-paper hover:text-ember transition-colors duration-150"
                 >
-                  <BookOpen className="size-3.5 text-muted-ink" />
-                  <span>Baca Selengkapnya</span>
+                  <span>Baca selengkapnya</span>
+                  <ArrowUpRight className="size-3.5 text-muted-ink" strokeWidth={1.5} />
                 </Link>
               </div>
             </article>
@@ -478,33 +501,33 @@ function IndexPage() {
       </section>
 
       {/* ── CLOSING CTA ─────────────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="rounded-2xl border border-ink-raised bg-ink-soft p-8 sm:p-14 text-center relative">
-          <span className="font-mono text-xs uppercase tracking-wider text-muted-ink mb-2 block">
-            Kemitraan &amp; Peluang Kerja
+      <section className="reveal mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-paper/[0.08] bg-ink-soft p-8 sm:p-12 text-center">
+          <span className="font-mono text-xs text-ember font-medium mb-2 block">
+            Kemitraan &amp; peluang kerja
           </span>
-          <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-paper tracking-tight max-w-2xl mx-auto leading-snug">
-            Siap mendiskusikan kebutuhan sistem perangkat lunak Anda?
+          <h2 className="font-display font-medium text-2xl sm:text-3xl text-paper tracking-tight max-w-2xl mx-auto leading-snug">
+            Siap mendiskusikan kebutuhan sistem perangkat lunak Anda
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-muted-ink max-w-lg mx-auto leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-paper-muted max-w-lg mx-auto leading-relaxed">
             Terbuka untuk posisi full-time software engineer, backend developer, maupun proyek pengembangan aplikasi web dan mobile.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center rounded-lg bg-ember px-6 py-3 font-mono text-xs uppercase tracking-wider font-bold text-ink hover:bg-amber-400 transition-colors shadow-sm"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-ember px-5 text-sm font-medium text-ink hover:bg-ember-soft transition-colors duration-150"
             >
-              Kirim Pesan / Konsultasi
+              Kirim pesan / konsultasi
             </Link>
 
             <a
               href={PERSONAL_INFO.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-ink-raised bg-ink px-5 py-3 font-mono text-xs uppercase tracking-wider text-paper hover:border-paper/30 transition-colors"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-paper/[0.08] bg-ink px-5 text-sm font-medium text-paper hover:bg-ink-raised transition-colors duration-150 tabular-nums"
             >
-              <MessageCircle className="size-4 text-turf" />
+              <MessageCircle className="size-4 text-turf" strokeWidth={1.5} />
               <span>WhatsApp ({PERSONAL_INFO.phone})</span>
             </a>
           </div>

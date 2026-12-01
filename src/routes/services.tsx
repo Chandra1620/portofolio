@@ -34,63 +34,66 @@ function ServicesPage() {
   useReveal();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-20 sm:space-y-24">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
       {/* ── HEADER ─────────────────────────────────────────────────────────── */}
       <div className="max-w-3xl">
         <SectionHeading
-          badge="Layanan Teknis"
-          title="Paket Pengembangan Sistem &amp; Kolaborasi"
+          as="h1"
+          badge="Layanan teknis"
+          title="Paket pengembangan sistem &amp; kolaborasi"
           description="Pilihan layanan terstruktur untuk kebutuhan institusi, bisnis, maupun perorangan. Setiap proyek dikerjakan dengan arsitektur backend yang rapi, skema database teroptimasi, dan masa garansi perbaikan bug."
         />
       </div>
 
       {/* ── 4 SERVICE CARDS ─────────────────────────────────────────────────── */}
       <section className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {SERVICE_PACKAGES.map((pkg) => (
+        {SERVICE_PACKAGES.map((pkg, idx) => (
           <div
             key={pkg.id}
-            className={`relative rounded-xl border p-6 flex flex-col justify-between transition-colors ${
+            className={`reveal reveal-delay-${(idx % 4) + 1} rounded-2xl border p-6 flex flex-col justify-between transition-colors duration-150 ${
               pkg.popular
-                ? "border-ember bg-ink-soft shadow-sm"
-                : "border-ink-raised bg-ink-soft hover:border-paper/20"
+                ? "border-ember/50 bg-ink-soft shadow-[inset_0_1px_0_rgba(245,158,11,0.18)]"
+                : "border-paper/[0.08] bg-ink-soft hover:border-paper/[0.16]"
             }`}
           >
-            {pkg.popular && (
-              <div className="absolute -top-3 left-5 font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-ember text-ink font-bold">
-                {pkg.badge}
-              </div>
-            )}
-
             <div>
-              <div className="font-mono text-xs text-muted-ink">
-                {pkg.targetAudience}
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="font-mono text-xs text-muted-ink">
+                  {pkg.targetAudience}
+                </span>
+                {pkg.popular && (
+                  <span className="font-mono text-[11px] text-ember font-medium">
+                    {pkg.badge}
+                  </span>
+                )}
               </div>
-              <h3 className="font-display font-bold text-lg text-paper mt-1">{pkg.title}</h3>
-              <p className="text-xs text-muted-ink mt-2 leading-relaxed">
+
+              <h2 className="font-display font-medium text-lg text-paper mt-1">{pkg.title}</h2>
+              <p className="text-xs text-paper-muted mt-2 leading-relaxed">
                 {pkg.description}
               </p>
 
-              <div className="mt-5 pt-4 border-t border-ink-raised">
-                <div className="font-mono text-[10px] uppercase text-muted-ink tracking-wider">
-                  Mulai Dari
+              <div className="mt-5 pt-4 border-t border-paper/[0.08]">
+                <div className="font-mono text-xs text-muted-ink">
+                  Mulai dari
                 </div>
-                <div className="font-display font-bold text-xl text-paper mt-0.5">
+                <div className="font-mono font-medium text-xl text-paper mt-0.5 tabular-nums">
                   {pkg.startingPrice}
                 </div>
-                <div className="font-mono text-xs text-muted-ink mt-1 flex items-center gap-1.5">
-                  <Clock className="size-3.5 text-ember" />
+                <div className="font-mono text-xs text-muted-ink mt-1.5 flex items-center gap-1.5 tabular-nums">
+                  <Clock className="size-3.5 text-muted-ink" strokeWidth={1.5} />
                   <span>Estimasi {pkg.duration}</span>
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-ink-raised">
-                <div className="font-mono text-xs font-semibold text-paper mb-2.5">
-                  Cakupan Layanan:
+              <div className="mt-5 pt-4 border-t border-paper/[0.08]">
+                <div className="font-mono text-xs font-medium text-paper mb-2.5">
+                  Cakupan layanan
                 </div>
-                <ul className="space-y-2 text-xs text-paper/90">
+                <ul className="space-y-2 text-xs text-paper-muted">
                   {pkg.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <CheckCircle2 className="size-3.5 text-turf shrink-0 mt-0.5" />
+                      <CheckCircle2 className="size-4 text-turf shrink-0 mt-0.5" strokeWidth={1.5} />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -101,14 +104,14 @@ function ServicesPage() {
             <div className="mt-6 pt-3">
               <Link
                 to="/contact"
-                className={`w-full flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-colors ${
+                className={`w-full h-10 flex items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-colors duration-150 ${
                   pkg.popular
-                    ? "bg-ember text-ink hover:bg-amber-400"
-                    : "border border-ink-raised text-paper hover:bg-ink-raised"
+                    ? "bg-ember text-ink hover:bg-ember-soft"
+                    : "border border-paper/[0.08] bg-ink text-paper hover:bg-ink-raised"
                 }`}
               >
-                <span>Pilih Paket Ini</span>
-                <ArrowUpRight className="size-3" />
+                <span>Pilih paket ini</span>
+                <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
               </Link>
             </div>
           </div>
@@ -116,28 +119,30 @@ function ServicesPage() {
       </section>
 
       {/* ── 5-STEP WORKFLOW ─────────────────────────────────────────────────── */}
-      <section className="border-t border-ink-raised pt-12">
-        <SectionHeading
-          badge="Alur Kerja"
-          title="Tahapan Kolaborasi &amp; Eksekusi"
-          description="Dari sesi diskusi awal hingga serah terima sistem aktif, alur kerja berjalan transparan dengan laporan berkala."
-        />
+      <section className="border-t border-paper/[0.08] pt-12">
+        <div className="reveal">
+          <SectionHeading
+            badge="Alur kerja"
+            title="Tahapan kolaborasi &amp; eksekusi"
+            description="Dari sesi diskusi awal hingga serah terima sistem aktif, alur kerja berjalan transparan dengan laporan berkala."
+          />
+        </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {WORKFLOW_STEPS.map((step) => (
+          {WORKFLOW_STEPS.map((step, idx) => (
             <div
               key={step.stepNumber}
-              className="p-5 rounded-xl border border-ink-raised bg-ink-soft flex flex-col justify-between"
+              className={`reveal reveal-delay-${(idx % 4) + 1} p-5 rounded-xl border border-paper/[0.08] bg-ink-soft flex flex-col justify-between`}
             >
               <div>
-                <div className="size-7 rounded bg-ink text-ember font-mono font-bold text-xs grid place-items-center mb-3 border border-ink-raised">
+                <div className="size-7 rounded-md bg-ink text-ember font-mono font-medium text-xs grid place-items-center mb-3 border border-paper/[0.08] tabular-nums">
                   {step.stepNumber}
                 </div>
-                <h3 className="font-display font-bold text-base text-paper">{step.title}</h3>
-                <p className="text-xs text-muted-ink mt-2 leading-relaxed">{step.description}</p>
+                <h3 className="font-display font-medium text-base text-paper">{step.title}</h3>
+                <p className="text-xs text-paper-muted mt-2 leading-relaxed">{step.description}</p>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-ink-raised font-mono text-xs text-muted-ink">
+              <div className="mt-5 pt-3 border-t border-paper/[0.08] font-mono text-xs text-muted-ink">
                 <span className="text-paper font-medium">Output:</span> {step.deliverable}
               </div>
             </div>
@@ -146,27 +151,27 @@ function ServicesPage() {
       </section>
 
       {/* ── INTERACTIVE FAQS ────────────────────────────────────────────────── */}
-      <section className="border-t border-ink-raised pt-12">
+      <section className="reveal border-t border-paper/[0.08] pt-12">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 space-y-3">
-            <div className="font-mono text-xs uppercase tracking-wider text-muted-ink flex items-center gap-1.5">
-              <HelpCircle className="size-4 text-ember" />
-              <span>Pertanyaan Umum</span>
+            <div className="font-mono text-xs text-ember font-medium flex items-center gap-1.5">
+              <HelpCircle className="size-4 text-muted-ink" strokeWidth={1.5} />
+              <span>Pertanyaan umum</span>
             </div>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-paper leading-snug">
-              Hal yang Sering Ditanyakan seputar Kerja Sama
+            <h2 className="font-display font-medium text-2xl sm:text-3xl text-paper leading-snug">
+              Hal yang sering ditanyakan seputar kerja sama
             </h2>
-            <p className="text-muted-ink text-xs sm:text-sm leading-relaxed">
-              Memiliki pertanyaan khusus di luar daftar ini? Silakan kirimkan pertanyaan melalui WhatsApp atau formulir kontak.
+            <p className="text-paper-muted text-xs sm:text-sm leading-relaxed">
+              Memiliki pertanyaan khusus di luar daftar ini? Kirimkan pertanyaan melalui WhatsApp atau formulir kontak.
             </p>
             <div className="pt-2">
               <a
                 href={PERSONAL_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-ink-raised bg-ink-soft px-4 py-2 font-mono text-xs uppercase tracking-wider text-paper hover:border-paper/30 transition-colors"
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-paper/[0.08] bg-ink-soft px-4 text-xs font-medium text-paper hover:bg-ink-raised transition-colors duration-150"
               >
-                <MessageCircle className="size-3.5 text-turf" />
+                <MessageCircle className="size-4 text-turf" strokeWidth={1.5} />
                 <span>Chat via WhatsApp</span>
               </a>
             </div>
@@ -178,12 +183,12 @@ function ServicesPage() {
                 <AccordionItem
                   key={idx}
                   value={`item-${idx}`}
-                  className="rounded-xl border border-ink-raised bg-ink-soft px-5 data-[state=open]:border-paper/30 transition-colors"
+                  className="rounded-xl border border-paper/[0.08] bg-ink-soft px-5 data-[state=open]:border-paper/20 transition-colors duration-150"
                 >
-                  <AccordionTrigger className="font-display font-semibold text-sm sm:text-base text-paper py-4 hover:text-ember hover:no-underline">
+                  <AccordionTrigger className="font-display font-medium text-sm sm:text-base text-paper py-4 hover:text-ember hover:no-underline text-left">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-xs sm:text-sm text-muted-ink leading-relaxed pb-4">
+                  <AccordionContent className="text-xs sm:text-sm text-paper-muted leading-relaxed pb-4">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
@@ -194,20 +199,20 @@ function ServicesPage() {
       </section>
 
       {/* ── FINAL CTA ────────────────────────────────────────────────────────── */}
-      <section className="border-t border-ink-raised pt-12 text-center">
+      <section className="reveal border-t border-paper/[0.08] pt-12 text-center">
         <div className="max-w-xl mx-auto space-y-4">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-paper">
-            Siap Memulai Proyek Website atau Sistem Anda?
+          <h2 className="font-display font-medium text-2xl sm:text-3xl text-paper">
+            Siap memulai proyek website atau sistem Anda
           </h2>
-          <p className="text-muted-ink text-xs sm:text-sm">
+          <p className="text-paper-muted text-xs sm:text-sm">
             Konsultasikan kebutuhan Anda. Saya siap membantu menyusun estimasi linimasa dan proposal teknis yang sesuai.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center rounded-lg bg-ember px-6 py-3 font-mono text-xs uppercase tracking-wider font-bold text-ink hover:bg-amber-400 transition-colors shadow-sm"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-ember px-5 text-sm font-medium text-ink hover:bg-ember-soft transition-colors duration-150"
             >
-              Ajukan Proyek Sekarang
+              Ajukan proyek sekarang
             </Link>
           </div>
         </div>

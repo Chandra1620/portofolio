@@ -15,35 +15,33 @@ import { Footer } from "@/components/layout/Footer";
 import { SkipToContent } from "@/components/layout/SkipToContent";
 import { JsonLdPerson } from "@/components/seo/JsonLdPerson";
 import { Toaster } from "@/components/ui/sonner";
-import { TacticalPitchBackground } from "@/components/football/TacticalPitchBackground";
-import { InteractiveBallWidget } from "@/components/football/InteractiveBallWidget";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4 py-20">
       <div className="max-w-md text-center">
-        <span className="font-mono text-xs uppercase tracking-wider text-muted-ink mb-2 block">
-          Error 404: Halaman Tidak Ditemukan
+        <span className="font-mono text-xs text-muted-ink mb-2 block tabular-nums">
+          Error 404
         </span>
-        <h1 className="text-7xl font-display font-extrabold text-paper">404</h1>
-        <h2 className="mt-3 text-xl font-display font-bold text-paper">
-          Halaman Tidak Ditemukan
+        <h1 className="text-6xl font-display font-medium text-paper tabular-nums tracking-tight">404</h1>
+        <h2 className="mt-3 text-xl font-display font-medium text-paper">
+          Halaman tidak ditemukan
         </h2>
-        <p className="mt-2 text-sm text-muted-ink leading-relaxed">
-          Halaman yang Anda cari mungkin telah dipindahkan atau tautan yang Anda tuju kurang tepat.
+        <p className="mt-2 text-sm text-paper-muted leading-relaxed">
+          Halaman yang Anda cari mungkin telah dipindahkan atau tautan yang Anda tuju tidak tersedia.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-lg bg-ember px-5 py-2.5 font-mono text-xs uppercase tracking-wider font-bold text-ink transition-colors hover:bg-amber-400"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-ember px-5 font-sans text-sm font-medium text-ink transition-colors hover:bg-ember-soft"
           >
-            Kembali ke Beranda
+            Kembali ke beranda
           </Link>
           <Link
             to="/projects"
-            className="inline-flex items-center justify-center rounded-lg border border-ink-raised bg-ink-soft px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-paper transition-colors hover:border-paper/30"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-paper/[0.08] bg-ink-soft px-5 font-sans text-sm font-medium text-paper transition-colors hover:bg-ink-raised"
           >
-            Lihat Proyek
+            Lihat proyek
           </Link>
         </div>
       </div>
@@ -58,30 +56,31 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4 py-20">
       <div className="max-w-md text-center">
-        <span className="font-mono text-xs uppercase tracking-wider text-destructive mb-2 block">
-          Kendala Sistem
+        <span className="font-mono text-xs text-destructive mb-2 block">
+          Kendala sistem
         </span>
-        <h1 className="text-2xl font-display font-bold tracking-tight text-paper">
-          Halaman Gagal Dimuat
+        <h1 className="text-2xl font-display font-medium tracking-tight text-paper">
+          Halaman gagal dimuat
         </h1>
-        <p className="mt-2 text-sm text-muted-ink leading-relaxed">
+        <p className="mt-2 text-sm text-paper-muted leading-relaxed">
           Terjadi kesalahan saat memproses permintaan. Anda dapat mencoba memuat ulang halaman.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-lg bg-ember px-5 py-2.5 font-mono text-xs uppercase tracking-wider font-bold text-ink transition-colors hover:bg-amber-400"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-ember px-5 font-sans text-sm font-medium text-ink transition-colors hover:bg-ember-soft"
           >
-            Coba Lagi
+            Coba lagi
           </button>
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-lg border border-ink-raised bg-ink-soft px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-paper transition-colors hover:border-paper/30"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-paper/[0.08] bg-ink-soft px-5 font-sans text-sm font-medium text-paper transition-colors hover:bg-ink-raised"
           >
-            Ke Beranda
+            Ke beranda
           </Link>
         </div>
       </div>
@@ -118,7 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
@@ -138,21 +137,14 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body className="min-h-screen bg-ink text-paper font-sans antialiased selection:bg-ember selection:text-ink overflow-x-hidden">
         <SkipToContent />
-        
-        {/* Interactive Tactical Football Pitch Background Canvas */}
-        <TacticalPitchBackground />
-        
-        {/* Ambient glow backgrounds */}
-        <div className="ambient-glow pointer-events-none fixed inset-0 z-0 opacity-75" aria-hidden="true" />
-        
+
         <Navbar />
 
-        <main id="main-content" className="relative z-10">
+        <main id="main-content">
           {children}
         </main>
 
         <Footer />
-        <InteractiveBallWidget />
         <Toaster position="top-right" richColors />
         <Scripts />
       </body>

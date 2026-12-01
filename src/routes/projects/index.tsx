@@ -55,18 +55,19 @@ function ProjectsCatalogPage() {
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-10">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       {/* ── HEADER ─────────────────────────────────────────────────────────── */}
       <div className="max-w-3xl">
         <SectionHeading
-          badge="Portofolio Proyek"
-          title="Studi Kasus &amp; Sistem Produksi"
+          as="h1"
+          badge="Portofolio proyek"
+          title="Studi kasus &amp; sistem produksi"
           description="Dokumentasi lengkap 8 sistem web dan mobile yang saya rancang dan kembangkan, mencakup arsitektur backend Laravel, aplikasi mobile Flutter, frontend React 19, perancangan database PostgreSQL/MySQL, integrasi REST API, hingga pengujian end-to-end."
         />
       </div>
 
       {/* ── FILTERS & SEARCH ────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-ink-raised">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-paper/[0.08]">
         {/* Category Buttons */}
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori proyek">
           {CATEGORIES.map((cat) => {
@@ -77,10 +78,10 @@ function ProjectsCatalogPage() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-md font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember ${
+                className={`h-9 px-3.5 rounded-lg text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember ${
                   isActive
-                    ? "bg-ember text-ink font-bold"
-                    : "bg-ink-soft text-muted-ink hover:text-paper border border-ink-raised"
+                    ? "bg-ember text-ink"
+                    : "bg-ink-soft text-paper-muted hover:text-paper border border-paper/[0.08]"
                 }`}
               >
                 {cat}
@@ -97,10 +98,10 @@ function ProjectsCatalogPage() {
           <input
             id="project-search"
             type="search"
-            placeholder="Cari stack atau judul..."
+            placeholder="Cari proyek atau teknologi"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-3.5 py-2 rounded-md bg-ink border border-ink-raised text-xs font-mono text-paper placeholder:text-muted-ink focus:outline-none focus:border-ember focus-visible:ring-2 focus-visible:ring-ember"
+            className="w-full h-9 px-3.5 rounded-lg bg-ink-soft border border-paper/[0.08] text-xs font-mono text-paper placeholder:text-muted-ink focus:outline-none focus:border-ember focus-visible:ring-2 focus-visible:ring-ember"
             aria-label="Cari proyek berdasarkan judul atau teknologi"
           />
         </div>
@@ -108,14 +109,16 @@ function ProjectsCatalogPage() {
 
       {/* ── PROJECTS GRID ───────────────────────────────────────────────────── */}
       {filteredProjects.length > 0 ? (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project, idx) => (
+            <div key={project.slug} className={`reveal reveal-delay-${(idx % 3) + 1} flex`}>
+              <ProjectCard project={project} />
+            </div>
           ))}
         </div>
       ) : (
-        <div className="py-16 text-center rounded-xl border border-dashed border-ink-raised bg-ink-soft">
-          <p className="font-mono text-sm text-muted-ink">
+        <div className="py-16 text-center rounded-2xl border border-dashed border-paper/[0.12] bg-ink-soft">
+          <p className="text-sm text-paper-muted">
             Tidak ada proyek yang sesuai dengan filter atau kata kunci pencarian.
           </p>
           <button
@@ -124,9 +127,9 @@ function ProjectsCatalogPage() {
               setActiveCategory("Semua");
               setSearchQuery("");
             }}
-            className="mt-3 px-3.5 py-1.5 rounded-md bg-ink-raised text-xs font-mono text-paper hover:bg-ink-soft border border-ink-raised transition-colors"
+            className="mt-4 h-9 px-4 rounded-lg bg-ink-raised text-xs font-medium text-paper hover:bg-ink border border-paper/[0.08] transition-colors duration-150"
           >
-            Reset Filter
+            Reset filter
           </button>
         </div>
       )}

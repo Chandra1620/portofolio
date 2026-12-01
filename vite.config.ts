@@ -27,6 +27,12 @@ export default defineConfig(({ command }) => ({
       "@tanstack/query-core",
     ],
   },
+  optimizeDeps: {
+    include: [
+      "use-sync-external-store/shim/with-selector",
+      "@tanstack/react-store",
+    ],
+  },
   plugins: [
     tsconfigPaths({ projects: ["./tsconfig.json"] }),
     tailwindcss(),
@@ -37,7 +43,7 @@ export default defineConfig(({ command }) => ({
     ...(command === "build"
       ? [
           nitro({
-            preset: "cloudflare-module",
+            preset: "vercel",
           }),
         ]
       : []),

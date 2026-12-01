@@ -143,106 +143,61 @@
   }
 }
 
-/* ── Portfolio: Bespoke Indigo Slate & Tactician Amber Design System ── */
+/* ── Portfolio: Editorial Technical Ink Ramp & Amber Accent System ── */
 @theme {
-  --color-ink: #0d1520;
-  --color-ink-soft: #16202e;
-  --color-ink-raised: #1f2c3f;
-  --color-paper: #f3f6fa;
-  --color-muted-ink: #8e9eaf;
-  --color-ember: #f59e0b; /* Tactician Amber (Single focal accent) */
+  --color-ink: #0b0d14;
+  --color-ink-soft: #11141c;
+  --color-ink-raised: #1a1e28;
+  --color-paper: #eef0f5;
+  --color-paper-muted: #a3a9b8;
+  --color-muted-ink: #7a8296;
+  --color-ember: #f59e0b;
   --color-ember-soft: #fbbf24;
   --color-gold: #f59e0b;
-  --color-turf: #10b981; /* Status indicator green */
+  --color-turf: #4cc38a;
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-@keyframes twinkle {
-  0%, 100% { opacity: 0.25; transform: scale(0.95); }
-  50% { opacity: 1; transform: scale(1.05); }
-}
 @keyframes rise {
-  from { opacity: 0; transform: translateY(28px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes stadiumPulse {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.04); }
-}
-@keyframes ballSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-@keyframes radarSweep {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+
+@utility hero-title {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@utility marquee-track {
-  animation: marquee 24s linear infinite;
-}
-@utility floaty {
-  animation: floaty 5s ease-in-out infinite;
-}
-@utility star {
-  animation: twinkle 3.5s ease-in-out infinite;
-}
-@utility hero-title {
-  animation: rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@utility stadium-glow {
-  animation: stadiumPulse 6s ease-in-out infinite;
-}
-@utility ball-spin {
-  animation: ballSpin 12s linear infinite;
-}
-@utility radar-sweep {
-  animation: radarSweep 8s linear infinite;
-}
 @utility reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(16px);
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
+
 @utility reveal-in {
   opacity: 1;
   transform: none;
-}
-@utility ambient-glow {
-  background:
-    radial-gradient(50% 40% at 85% 0%, rgba(245, 158, 11, 0.04), transparent 60%),
-    radial-gradient(40% 30% at 10% 90%, rgba(16, 185, 129, 0.03), transparent 60%);
+  will-change: auto;
 }
 
-/* Subtle Blueprint Dot Grid */
-.blueprint-grid {
-  background-size: 32px 32px;
-  background-image: radial-gradient(rgba(243, 246, 250, 0.05) 1px, transparent 1px);
-}
-
-@keyframes kenburns {
-  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
-  50% { transform: scale(1.06) translate3d(-1%, -1%, 0); }
-}
-@utility kenburns {
-  animation: kenburns 12s ease-in-out infinite;
-}
+.reveal-delay-1 { transition-delay: 60ms; }
+.reveal-delay-2 { transition-delay: 120ms; }
+.reveal-delay-3 { transition-delay: 180ms; }
+.reveal-delay-4 { transition-delay: 240ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track, .floaty, .star, .hero-title, .stadium-glow, .ball-spin, .radar-sweep, .kenburns { 
-    animation: none !important; 
+  .hero-title {
+    animation: none !important;
   }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms !important;
+    will-change: auto;
+  }
 }
