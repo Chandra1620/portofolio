@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, MapPin, ArrowUpRight, Rocket, Layers, Wrench, Smartphone } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { GraduationShowcase } from "@/components/editorial/GraduationShowcase";
 import {
   PERSONAL_INFO,
   WORK_PRINCIPLES,
@@ -200,6 +201,10 @@ function AboutPage() {
               </p>
             </div>
           ))}
+        </div>
+
+        <div className="reveal mt-8">
+          <GraduationShowcase />
         </div>
       </section>
 

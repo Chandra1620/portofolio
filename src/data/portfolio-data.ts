@@ -4,6 +4,10 @@ import workLumen from "@/assets/work-lumen.webp";
 import workPulse from "@/assets/work-pulse.webp";
 import workSolace from "@/assets/work-solace.webp";
 import workCadence from "@/assets/work-cadence.webp";
+import wisudaPanggung from "@/assets/wisuda-panggung.webp";
+import wisudaToga from "@/assets/wisuda-toga.webp";
+import wisudaIjazah from "@/assets/wisuda-ijazah.webp";
+import wisudaStudio from "@/assets/wisuda-studio.webp";
 
 import type {
   Project,
@@ -1431,6 +1435,66 @@ export const EDUCATIONS: EducationItem[] = [
       "Pendidikan kejuruan teknik yang membentuk logika mekanis terstruktur, ketelitian presisi, dan daya tahan pemecahan masalah teknis di lapangan.",
   },
 ];
+
+export const GRADUATION_DOCUMENTATION = {
+  event: "Wisuda XVI (16) Tahun 2026",
+  institution: "Politeknik Negeri Indramayu (POLINDRA)",
+  program: "D4 Rekayasa Perangkat Lunak · IPK 3.80",
+  date: "17 Oktober 2026",
+  venue: "The Luxton Cirebon",
+  address:
+    "Jl. R.A. Kartini No. 60, Sukapura, Kecamatan Kejaksan, Kota Cirebon, Jawa Barat 45122",
+  photos: [
+    {
+      id: "panggung",
+      index: "01",
+      title: "Potret di Panggung Wisuda",
+      caption:
+        "Dokumentasi resmi usai prosesi pelantikan di ballroom The Luxton Cirebon dengan map ijazah Politeknik Negeri Indramayu.",
+      src: wisudaPanggung,
+      alt: "Chandra Apriyanto mengenakan toga dan selempang D4 Rekayasa Perangkat Lunak memegang map Politeknik Negeri Indramayu pada Wisuda XVI Tahun 2026 di The Luxton Cirebon",
+      width: 682,
+      height: 1024,
+      locationTag: "The Luxton Cirebon · 17 Oktober 2026",
+    },
+    {
+      id: "toga",
+      index: "02",
+      title: "Prosesi Pemindahan Tali Toga",
+      caption:
+        "Momen pengukuhan kelulusan secara resmi melalui pemindahan kuncir toga di atas panggung prosesi Wisuda XVI Tahun 2026.",
+      src: wisudaToga,
+      alt: "Prosesi pemindahan tali toga Chandra Apriyanto oleh pimpinan sidang senat Politeknik Negeri Indramayu pada Wisuda XVI Tahun 2026 di The Luxton Cirebon",
+      width: 1024,
+      height: 682,
+      locationTag: "Prosesi Senat · Wisuda XVI (16)",
+    },
+    {
+      id: "ijazah",
+      index: "03",
+      title: "Penyerahan Dokumen Kelulusan",
+      caption:
+        "Penyerahan map ijazah Politeknik Negeri Indramayu di panggung utama disaksikan senat akademik dan hadirin.",
+      src: wisudaIjazah,
+      alt: "Penyerahan map ijazah Politeknik Negeri Indramayu kepada Chandra Apriyanto di atas panggung The Luxton Cirebon pada 17 Oktober 2026",
+      width: 1024,
+      height: 682,
+      locationTag: "Panggung Utama · POLINDRA",
+    },
+    {
+      id: "studio",
+      index: "04",
+      title: "Potret Studio Wisuda",
+      caption:
+        "Potret formal dalam balutan toga akademik lengkap memegang map kelulusan Politeknik Negeri Indramayu.",
+      src: wisudaStudio,
+      alt: "Potret studio formal Chandra Apriyanto mengenakan toga wisuda Politeknik Negeri Indramayu Tahun 2026",
+      width: 819,
+      height: 1024,
+      locationTag: "Dokumentasi Formal · 2026",
+    },
+  ],
+};
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
