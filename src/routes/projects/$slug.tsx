@@ -84,7 +84,7 @@ function ProjectDetailPage() {
         </p>
 
         {/* Large Cover Image */}
-        <div className="overflow-hidden rounded-2xl border border-paper/[0.08] bg-ink-soft aspect-[16/9] mt-6">
+        <div className="overflow-hidden rounded-2xl border border-paper/[0.08] bg-ink-soft aspect-[16/10] mt-6">
           <img
             src={project.thumbnail}
             alt={`Tangkapan layar proyek ${project.title}`}

@@ -1,13 +1,48 @@
 import heroFeature from "@/assets/hero-feature.webp";
 import portrait from "@/assets/portrait.webp";
 import workLumen from "@/assets/work-lumen.webp";
-import workPulse from "@/assets/work-pulse.webp";
-import workSolace from "@/assets/work-solace.webp";
-import workCadence from "@/assets/work-cadence.webp";
 import wisudaPanggung from "@/assets/wisuda-panggung.webp";
 import wisudaToga from "@/assets/wisuda-toga.webp";
 import wisudaIjazah from "@/assets/wisuda-ijazah.webp";
 import wisudaStudio from "@/assets/wisuda-studio.webp";
+import lumpiaKatalog from "@/assets/lumpia-katalog.webp";
+import lumpiaDashboardAdmin from "@/assets/lumpia-dashboard-admin.webp";
+import lumpiaKelolaProduk from "@/assets/lumpia-kelola-produk.webp";
+import lumpiaKelolaPemesanan from "@/assets/lumpia-kelola-pemesanan.webp";
+import lumpiaInfoPesanan from "@/assets/lumpia-info-pesanan.webp";
+import lumpiaRolePortal from "@/assets/lumpia-role-portal.webp";
+import lumpiaLoginAdmin from "@/assets/lumpia-login-admin.webp";
+import lumpiaDaftarPembeli from "@/assets/lumpia-daftar-pembeli.webp";
+import lumpiaMenuPembeli from "@/assets/lumpia-menu-pembeli.webp";
+import sppLanding from "@/assets/spp-landing.webp";
+import sppBeranda from "@/assets/spp-beranda.webp";
+import sppTagihan from "@/assets/spp-tagihan.webp";
+import sppKonfirmasi from "@/assets/spp-konfirmasi.webp";
+import simpegLanding from "@/assets/simpeg-landing.webp";
+import simpegBerita from "@/assets/simpeg-berita.webp";
+import simpegPegawai from "@/assets/simpeg-pegawai.webp";
+import simpegRole from "@/assets/simpeg-role.webp";
+import mybtpAppCenter from "@/assets/mybtp-app-center.webp";
+import mybtpTenantSpace from "@/assets/mybtp-tenant-space.webp";
+import mybtpIibHero from "@/assets/mybtp-iib-hero.webp";
+import mybtpUnitLayanan from "@/assets/mybtp-unit-layanan.webp";
+import mybtpKiHero from "@/assets/mybtp-ki-hero.webp";
+import mybtpFeaturedIp from "@/assets/mybtp-featured-ip.webp";
+import mybtpHibahHero from "@/assets/mybtp-hibah-hero.webp";
+import mybtpSynergy from "@/assets/mybtp-synergy.webp";
+import uktLogin from "@/assets/ukt-login.webp";
+import uktDashboardPanitia from "@/assets/ukt-dashboard-panitia.webp";
+import uktDashboardAnalitik from "@/assets/ukt-dashboard-analitik.webp";
+import uktDashboardAdmin from "@/assets/ukt-dashboard-admin.webp";
+import uktVerifikasiDokumen from "@/assets/ukt-verifikasi-dokumen.webp";
+import uktDashboardMahasiswa from "@/assets/ukt-dashboard-mahasiswa.webp";
+import buwuhLanding from "@/assets/buwuh-landing.webp";
+import buwuhSignup from "@/assets/buwuh-signup.webp";
+import buwuhDashboardUser from "@/assets/buwuh-dashboard-user.webp";
+import buwuhPanelAcara from "@/assets/buwuh-panel-acara.webp";
+import buwuhSuperadmin from "@/assets/buwuh-superadmin.webp";
+import cuplikPortal from "@/assets/cuplik-portal.webp";
+import cuplikLogin from "@/assets/cuplik-login.webp";
 
 import type {
   Project,
@@ -121,7 +156,7 @@ export const PROJECTS: Project[] = [
       "Anti-XSS Sanitization",
       "PDF Generator",
     ],
-    thumbnail: workPulse,
+    thumbnail: cuplikPortal,
     featured: true,
     metrics: ["Laravel 13 & MVC", "Real Count Pilkada", "Proteksi XSS & Bot Filter"],
     summary:
@@ -235,8 +270,16 @@ export const PROJECTS: Project[] = [
       lessonsLearned:
         "Merancang portal berita skala produksi menuntut keseimbangan antara kemudahan tim redaksi menerbitkan konten dinamis dengan ketegasan sanitasi keamanan sistem agar terlindung dari eksploitasi XSS dan bot manipulatif.",
       gallery: [
-        { title: "Portal Berita Cuplik.com", caption: "Desain responsif bergaya koran modern dengan Tailwind CSS 4", image: workPulse },
-        { title: "Dashboard CMS Redaksi", caption: "Panel moderasi berita, analitik produktivitas, dan manajemen peran", image: workLumen },
+        {
+          title: "Portal Berita Cuplik.com",
+          caption: "Halaman utama portal berita dengan navigasi kanal, pencarian, mode gelap, slider berita utama, dan kurasi Berita Pilihan",
+          image: cuplikPortal,
+        },
+        {
+          title: "Halaman Autentikasi CMS Redaksi & Pembaca",
+          caption: "Formulir masuk portal dan CMS redaksi dilengkapi validasi email/sandi serta proteksi Google reCAPTCHA",
+          image: cuplikLogin,
+        },
       ],
     },
   },
@@ -259,7 +302,7 @@ export const PROJECTS: Project[] = [
       "REST API",
       "RBAC",
     ],
-    thumbnail: workSolace,
+    thumbnail: buwuhLanding,
     featured: true,
     metrics: ["React 19 & TypeScript", "TanStack Query Cache", "RBAC & Magic Link"],
     summary:
@@ -374,8 +417,31 @@ export const PROJECTS: Project[] = [
       lessonsLearned:
         "Memadukan React 19 dengan TypeScript dan TanStack React Query menciptakan standar pengembangan frontend yang sangat tangguh terhadap perubahan skema API backend.",
       gallery: [
-        { title: "Dashboard Pengantin Buwuh.com", caption: "Antarmuka manajemen undangan, tamu, dan buku tamu", image: workSolace },
-        { title: "Landing Page & RSVP", caption: "Tampilan landing page berkonversi tinggi dan formulir kehadiran", image: workCadence },
+        {
+          title: "Landing Page Buwuh.com",
+          caption: "Halaman utama dengan pratinjau undangan mobile, informasi fitur check-in QR, catatan buwuhan, dan amplop digital 0% potongan",
+          image: buwuhLanding,
+        },
+        {
+          title: "Dashboard Pengguna & Daftar Undangan",
+          caption: "Ringkasan statistik undangan, tamu diundang, check-in QR, serta akses salin tautan dan preview website undangan",
+          image: buwuhDashboardUser,
+        },
+        {
+          title: "Panel Pengelolaan Acara & Catatan Buwuh",
+          caption: "Akses cepat Buku Tamu, Konfirmasi Kehadiran, Petugas Penerima, Desain Template, Scan QR Tamu, dan Log Catatan Buwuhan",
+          image: buwuhPanelAcara,
+        },
+        {
+          title: "Halaman Registrasi (Sign Up) & OAuth",
+          caption: "Formulir pendaftaran akun pengelola undangan dengan dukungan registrasi melalui Google dan Facebook",
+          image: buwuhSignup,
+        },
+        {
+          title: "Dashboard Superadmin Buwuh.com",
+          caption: "Panel ringkasan platform mencakup pertumbuhan pengguna, distribusi status & kategori acara, paket berlangganan (Free/Pro/Max), serta template terpopuler",
+          image: buwuhSuperadmin,
+        },
       ],
     },
   },
@@ -529,7 +595,7 @@ export const PROJECTS: Project[] = [
     role: "Fullstack Developer",
     team: "Proyek Akhir Mandiri (POLINDRA)",
     stack: ["Laravel", "PHP", "PostgreSQL", "Supabase", "REST API", "Tailwind CSS", "JavaScript"],
-    thumbnail: workPulse,
+    thumbnail: uktLogin,
     featured: true,
     metrics: ["8 Kriteria Penilaian", "Komputasi SAW <100ms", "32 Kasus Uji Validasi"],
     summary:
@@ -639,8 +705,36 @@ export const PROJECTS: Project[] = [
       lessonsLearned:
         "Membangun sistem pendukung keputusan bukan hanya soal rumus matematika, melainkan bagaimana menyajikan alur input data yang mudah dipahami verifikator dan menyajikan data hasil ranking secara transparan.",
       gallery: [
-        { title: "Dashboard Verifikasi UKT", caption: "Tampilan ringkasan data pendaftar dan sebaran golongan UKT", image: workPulse },
-        { title: "Matriks Perhitungan SAW", caption: "Visualisasi normalisasi matriks dan ranking bobot preferensi", image: heroFeature },
+        {
+          title: "Halaman Login Sistem UKT",
+          caption: "Antarmuka autentikasi Sistem Pendukung Keputusan Penentuan UKT Mahasiswa Baru Politeknik Negeri Indramayu",
+          image: uktLogin,
+        },
+        {
+          title: "Dashboard Panitia & Skor SAW",
+          caption: "Daftar antrean finalisasi 1.444 pendaftar lengkap dengan nilai skor SAW dan rekomendasi golongan UKT",
+          image: uktDashboardPanitia,
+        },
+        {
+          title: "Detail Verifikasi Dokumen (Reviewer)",
+          caption: "Panel info pendaftar, data ekonomi keluarga, preview dokumen pendukung PDF, serta aksi Setujui/Tolak untuk memicu kalkulasi SAW",
+          image: uktVerifikasiDokumen,
+        },
+        {
+          title: "Dashboard Analitik Management",
+          caption: "Visualisasi real-time distribusi golongan UKT, jumlah pendaftar per 12 program studi, serta perbandingan KIP vs Non-KIP",
+          image: uktDashboardAnalitik,
+        },
+        {
+          title: "Dashboard Admin & Konfigurasi SPK",
+          caption: "Statistik user multi-role, periode seleksi aktif, shortcut Aksi Cepat (Kriteria SAW, Export Excel/PDF, Hitung Ulang SAW), dan audit log",
+          image: uktDashboardAdmin,
+        },
+        {
+          title: "Dashboard Mahasiswa Pendaftar",
+          caption: "Portal mahasiswa untuk memantau periode penerimaan aktif, pengajuan seleksi UKT, dan riwayat pendaftaran",
+          image: uktDashboardMahasiswa,
+        },
       ],
     },
   },
@@ -655,7 +749,7 @@ export const PROJECTS: Project[] = [
     role: "Fullstack Developer",
     team: "Tim Engineering Bandung Techno Park",
     stack: ["Laravel", "PostgreSQL", "DBeaver", "REST API", "Tailwind CSS", "HTML", "CSS", "JavaScript"],
-    thumbnail: workLumen,
+    thumbnail: mybtpTenantSpace,
     featured: false,
     metrics: ["Integrasi Multi-Layanan", "Standarisasi REST API", "Manajemen DB via DBeaver"],
     summary:
@@ -757,7 +851,46 @@ export const PROJECTS: Project[] = [
       lessonsLearned:
         "Pengalaman magang industri di Bandung Techno Park memberikan wawasan nyata tentang pentingnya disiplin version control Git, koordinasi API contract, dan tanggung jawab terhadap kode yang berjalan di lingkungan produksi.",
       gallery: [
-        { title: "Portal MyBTP", caption: "Antarmuka portal layanan terpadu Bandung Techno Park", image: workLumen },
+        {
+          title: "MyBTP Application Center",
+          caption: "Portal utama SSO dengan akses ke Aplikasi IIB, Administrator, Hibah, Office Automation, Admin LTS, Layanan Tenant & Peminjaman Ruangan, serta KI dan Lisensi",
+          image: mybtpAppCenter,
+        },
+        {
+          title: "Layanan Tenant & Peminjaman Ruangan",
+          caption: "Pencarian ketersediaan ruangan dan perangkat (Meeting Room, Classroom, Hall) berdasarkan tanggal serta jenis fasilitas",
+          image: mybtpTenantSpace,
+        },
+        {
+          title: "Portal Innovation and Business Incubation",
+          caption: "Halaman unit inkubasi bisnis BTP mencakup informasi Events & Programs, Mentors & Coaches, serta Startups",
+          image: mybtpIibHero,
+        },
+        {
+          title: "Profil Unit Business Incubation & Layanan",
+          caption: "Navigasi tab Unit, Team, dan Layanan yang memaparkan fasilitas Makerspace, Coworking Space, dan Meeting Room",
+          image: mybtpUnitLayanan,
+        },
+        {
+          title: "Portal Kekayaan Intelektual & Lisensi",
+          caption: "Layanan pengajuan pendaftaran Hak Cipta dan kekayaan intelektual terhubung ke katalog Featured IP serta Innovation Grants",
+          image: mybtpKiHero,
+        },
+        {
+          title: "Katalog Featured IP",
+          caption: "Daftar karya inovasi dan hak cipta lengkap dengan pengusul, jumlah inovator, dan tanggal pengajuan",
+          image: mybtpFeaturedIp,
+        },
+        {
+          title: "Portal Innovation Grants (Hibah Inovasi)",
+          caption: "Halaman pengajuan pendanaan program inovasi untuk civitas dan mitra Bandung Techno Park",
+          image: mybtpHibahHero,
+        },
+        {
+          title: "BTP Synergy & Collaboration",
+          caption: "Visualisasi ekosistem kolaborasi antar-aktor (Academic, Business, Government, Community, Media, dan Law & Regulation)",
+          image: mybtpSynergy,
+        },
       ],
     },
   },
@@ -772,7 +905,7 @@ export const PROJECTS: Project[] = [
     role: "Frontend Developer",
     team: "POLINDRA",
     stack: ["HTML", "CSS", "JavaScript", "Bootstrap", "Tailwind CSS", "REST API"],
-    thumbnail: workCadence,
+    thumbnail: simpegLanding,
     featured: false,
     metrics: ["Sinkronisasi Status Dinas", "In-Browser PDF Preview", "UI Responsif Multi-Device"],
     summary:
@@ -858,7 +991,26 @@ export const PROJECTS: Project[] = [
       lessonsLearned:
         "Koordinasi yang erat antara pengembang frontend dan backend dalam menyepakati format error validasi REST API sangat krusial untuk memberikan pengalaman form input yang mulus bagi pengguna.",
       gallery: [
-        { title: "Dashboard Kehadiran Pegawai", caption: "Rekapitulasi status kehadiran dan surat tugas pegawai", image: workCadence },
+        {
+          title: "Portal Sistem Informasi Kepegawaian Polindra",
+          caption: "Halaman utama portal kepegawaian Politeknik Negeri Indramayu untuk pengelolaan data diri, perizinan, presensi, dan persuratan",
+          image: simpegLanding,
+        },
+        {
+          title: "Dashboard & Informasi Berita SIMPEG",
+          caption: "Panel administrator dengan daftar berita perkembangan sistem serta navigasi Update Pegawai, Role & Permission, dan Perizinan Manual",
+          image: simpegBerita,
+        },
+        {
+          title: "Manajemen Data Pegawai",
+          caption: "Tabel daftar pegawai (NIP, nama, email, role) lengkap dengan pencarian dan aksi pengelolaan akun pegawai",
+          image: simpegPegawai,
+        },
+        {
+          title: "Pengelolaan Role & Hak Akses",
+          caption: "Konfigurasi hak akses untuk role admin, admin pegawai, wadir, dan atasan langsung mencakup perizinan, surat tugas, serta presensi",
+          image: simpegRole,
+        },
       ],
     },
   },
@@ -873,7 +1025,7 @@ export const PROJECTS: Project[] = [
     role: "Fullstack Developer",
     team: "POLINDRA",
     stack: ["Laravel 10", "Blade", "MySQL", "Eloquent", "Bootstrap", "JavaScript"],
-    thumbnail: workSolace,
+    thumbnail: sppLanding,
     featured: false,
     metrics: ["Laravel 10 & Blade", "Relasi Eloquent", "Kwitansi & Kartu SPP"],
     summary:
@@ -966,7 +1118,26 @@ export const PROJECTS: Project[] = [
       lessonsLearned:
         "Penerapan relasi Eloquent yang rapi sangat menyederhanakan pelaporan finansial sekolah dan memastikan audit transaksi berjalan transparan.",
       gallery: [
-        { title: "Portal Pembayaran SPP", caption: "Halaman riwayat tagihan dan verifikasi bukti transfer", image: workSolace },
+        {
+          title: "Landing Page Sekolah Alam Indramayu",
+          caption: "Halaman utama portal dengan ajakan registrasi akun dan tombol login wali murid",
+          image: sppLanding,
+        },
+        {
+          title: "Data Tagihan SPP & Rekening Bank",
+          caption: "Rincian tagihan SPP dan Kemah siswa, fitur cetak tagihan, serta daftar rekening BCA, BNI, Mandiri, dan BRI",
+          image: sppTagihan,
+        },
+        {
+          title: "Formulir Konfirmasi Pembayaran",
+          caption: "Pemilihan rekening pengirim dan tujuan, input tanggal & nominal bayar, serta unggah bukti transfer maksimal 5MB",
+          image: sppKonfirmasi,
+        },
+        {
+          title: "Beranda Dashboard Wali Murid",
+          caption: "Portal navigasi wali murid mencakup menu Beranda, Data Siswa, Data Tagihan, dan Logout",
+          image: sppBeranda,
+        },
       ],
     },
   },
@@ -981,7 +1152,7 @@ export const PROJECTS: Project[] = [
     role: "Frontend Developer",
     team: "POLINDRA",
     stack: ["HTML", "CSS", "JavaScript", "Bootstrap", "REST API"],
-    thumbnail: workCadence,
+    thumbnail: lumpiaLoginAdmin,
     featured: false,
     metrics: ["Manajemen Stok Bahan", "UI Ergonomis Tablet", "Pencatatan Distribusi Agen"],
     summary:
@@ -1066,7 +1237,51 @@ export const PROJECTS: Project[] = [
       lessonsLearned:
         "Desain antarmuka terbaik untuk operasional lapangan atau UMKM adalah antarmuka yang paling sederhana, minim gesekan, dan memprioritaskan kecepatan input data pengguna.",
       gallery: [
-        { title: "Dashboard Manajemen Pabrik", caption: "Monitoring produksi dan pencatatan distribusi kulit lumpia", image: workCadence },
+        {
+          title: "Katalog Produk & Dashboard Pembeli",
+          caption: "Pilihan varian Kulit Lumpia Kecil (100 lbr), Besar (90 lbr), dan Jumbo (80 lbr) lengkap dengan informasi harga dan komposisi.",
+          image: lumpiaKatalog,
+        },
+        {
+          title: "Dashboard Ringkasan Admin",
+          caption: "Pemantauan total pesanan harian, total stok kulit lumpia tersedia, dan akumulasi produk terjual.",
+          image: lumpiaDashboardAdmin,
+        },
+        {
+          title: "Kelola Produk & Pembaruan Stok",
+          caption: "Tabel pengaturan harga/pack dan penyesuaian jumlah stok per varian secara langsung.",
+          image: lumpiaKelolaProduk,
+        },
+        {
+          title: "Kelola Pemesanan & Status Transaksi",
+          caption: "Rincian item pesanan beserta pembaruan status berjenjang (Proses, Kirim, Selesai, Batal).",
+          image: lumpiaKelolaPemesanan,
+        },
+        {
+          title: "Pelacakan Informasi Pesanan",
+          caption: "Filter tab status pesanan dari Pesanan Masuk hingga Selesai atau Batal.",
+          image: lumpiaInfoPesanan,
+        },
+        {
+          title: "Portal Pemilihan Peran Pengguna",
+          caption: "Gerbang masuk terpisah untuk peran Admin dan Pembeli dengan latar foto produksi pabrik.",
+          image: lumpiaRolePortal,
+        },
+        {
+          title: "Halaman Login Admin",
+          caption: "Antarmuka autentikasi administrator dengan dukungan toggle visibilitas kata sandi.",
+          image: lumpiaLoginAdmin,
+        },
+        {
+          title: "Registrasi Akun & Navigasi Pembeli",
+          caption: "Formulir pendaftaran pelanggan lengkap dengan alamat pengiriman.",
+          image: lumpiaDaftarPembeli,
+        },
+        {
+          title: "Menu Navigasi Sidebar Pembeli",
+          caption: "Akses cepat Dashboard, Akun Profil, Beli Produk, Status Pesanan, dan Keluhan.",
+          image: lumpiaMenuPembeli,
+        },
       ],
     },
   },
